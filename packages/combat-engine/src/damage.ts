@@ -34,7 +34,7 @@ function applyArmor(damage: number, armor: number, stageLevel: number): number {
 export function resolveHit(
   ctx: HitContext,
   rng: () => number = Math.random
-): { damage: number; crit: boolean; blocked: boolean; missed: boolean } {
+): { damage: number; crit: boolean; blocked: boolean; missed: boolean; mitigated: number } {
   let damage = ctx.baseDamage * (DELIVERY_DAMAGE_MULT[ctx.delivery] ?? 1);
   let crit = false;
   let blocked = false;
@@ -46,9 +46,11 @@ export function resolveHit(
     damage *= critDamage > 0 ? critDamage : 1.5;
   }
 
+  const afterCrit = damage;
+
   const dodge = computeFinalStat(ctx.defender.stats, 'dodgeChance');
   if (ctx.element === 'physical' && roll(rng) < dodge) {
-    return { damage: 0, crit: false, blocked: false, missed: true };
+    return { damage: 0, crit: false, blocked: false, missed: true, mitigated: 0 };
   }
 
   const blockChance = computeFinalStat(ctx.defender.stats, 'blockChance');
@@ -75,11 +77,15 @@ export function resolveHit(
   const absorb = computeFinalStat(ctx.defender.stats, 'damageAbsorption');
   damage -= absorb;
 
+  const final = Math.max(1, Math.floor(damage));
+  const mitigated = Math.max(0, Math.floor(afterCrit) - final);
+
   return {
-    damage: Math.max(1, Math.floor(damage)),
+    damage: final,
     crit,
     blocked,
     missed: false,
+    mitigated,
   };
 }
 

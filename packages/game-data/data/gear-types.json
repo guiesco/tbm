@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0",
+  "types": {
+    "claw": { "slot": "weapon", "tags": ["heavy", "melee", "horn"], "statProfile": "weapon" },
+    "fang": { "slot": "weapon", "tags": ["heavy", "melee", "chaos"], "statProfile": "weapon" },
+    "orb": { "slot": "weapon", "tags": ["light", "fire", "orb"], "statProfile": "weapon" },
+    "tome": { "slot": "weapon", "tags": ["light", "nature", "tome"], "statProfile": "weapon" },
+    "bolt": { "slot": "weapon", "tags": ["light", "ranged", "stinger"], "statProfile": "weapon" },
+    "trap_core": { "slot": "weapon", "tags": ["trap", "medium", "cold"], "statProfile": "weapon" },
+    "stinger": { "slot": "weapon", "tags": ["light", "ranged", "stinger"], "statProfile": "weapon" },
+    "relic": { "slot": "weapon", "tags": ["heavy", "chaos", "horn"], "statProfile": "weapon" },
+    "shell": { "slot": "armor", "tags": ["carapace", "heavy", "shield"], "statProfile": "armor" },
+    "carapace": { "slot": "armor", "tags": ["carapace", "heavy", "shield"], "statProfile": "armor" },
+    "hide": { "slot": "armor", "tags": ["medium", "light"], "statProfile": "armor" },
+    "gloves": { "slot": "armor", "tags": ["light", "nature"], "statProfile": "armor" },
+    "boots": { "slot": "armor", "tags": ["medium", "light"], "statProfile": "armor" },
+    "helmet": { "slot": "armor", "tags": ["carapace", "heavy", "shield"], "statProfile": "armor" },
+    "tail_guard": { "slot": "armor", "tags": ["carapace", "heavy"], "statProfile": "armor" },
+    "bracer": { "slot": "armor", "tags": ["light", "ranged", "medium"], "statProfile": "armor" },
+    "amulet": { "slot": "accessory", "tags": ["light", "nature", "universal"], "statProfile": "accessory" },
+    "ring": { "slot": "accessory", "tags": ["light", "fire", "universal"], "statProfile": "accessory" },
+    "nest_charm": { "slot": "accessory", "tags": ["light", "nature", "universal"], "statProfile": "accessory" },
+    "earring": { "slot": "accessory", "tags": ["light", "fire", "orb", "universal"], "statProfile": "accessory" }
+  },
+  "statProfiles": {
+    "weapon": { "stats": ["attackDamage"] },
+    "armor": { "stats": ["armor", "maxHp"] },
+    "accessory": { "stats": ["maxHp", "armor"] }
+  }
+}

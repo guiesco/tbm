@@ -1,11 +1,13 @@
 import inventoryConfigJson from '@tbm/game-data/data/inventory-config.json' with { type: 'json' };
 import { covilData } from './data.js';
+import { migrateMonstersAscension, normalizeMonster } from './monster-skills.js';
+import { getGearSlot, migrateLegacyGearItem } from './gear.js';
 import { RARITY_ORDER } from './progression.js';
 export const inventoryConfig = inventoryConfigJson;
 export function getInventoryLimits(save) {
     let extraChestSlots = 0;
     let chestDropBonusPermille = 0;
-    let extraCapacity = 0;
+    let extraGearCapacity = 0;
     for (const nodeId of save.covilRunesUnlocked) {
         const node = covilData.nodes.find((n) => n.nodeId === nodeId);
         if (!node)
@@ -16,20 +18,34 @@ export function getInventoryLimits(save) {
             chestDropBonusPermille += Math.round((node.effect.value ?? 0) * 1000);
         }
         if (node.effect.type === 'stash_page') {
-            extraCapacity += inventoryConfig.stashPageSize;
+            extraGearCapacity += inventoryConfig.stashPageSize;
         }
     }
     const chestSlotCount = Math.min(inventoryConfig.maxChestSlots, inventoryConfig.baseChestSlots + extraChestSlots);
     return {
-        gearMaterialCapacity: inventoryConfig.baseGearMaterialCapacity + extraCapacity,
+        gearCapacity: inventoryConfig.baseGearMaterialCapacity + extraGearCapacity,
+        materialCapacity: inventoryConfig.baseMaterialCapacity,
+        contractCapacity: inventoryConfig.baseContractCapacity,
         chestSlotCount,
         chestDropBonusPermille,
     };
 }
-/** Gear desequipado + materiais — itens que ocupam slot do inventário. */
-export function countGearAndMaterials(save) {
+/** Gear desequipado — ocupa slot do inventário de equipamentos. */
+export function countUnequippedGear(save) {
     const equipped = getEquippedGearIds(save);
-    return save.inventory.filter((i) => (i.type === 'gear' && !equipped.has(i.id)) || i.type === 'material').length;
+    return save.inventory.filter((i) => i.type === 'gear' && !equipped.has(i.id)).length;
+}
+/** Stacks de material no inventário. */
+export function countMaterials(save) {
+    return save.inventory.filter((i) => i.type === 'material').length;
+}
+/** Contratos no inventário. */
+export function countContracts(save) {
+    return save.inventory.filter((i) => i.type === 'contract').length;
+}
+/** @deprecated Use countUnequippedGear — materiais têm limite próprio. */
+export function countGearAndMaterials(save) {
+    return countUnequippedGear(save);
 }
 /** IDs de gear atualmente equipados em algum monstro. */
 export function getEquippedGearIds(save) {
@@ -66,6 +82,29 @@ export function ensureChestSlotsArray(save) {
     }
     return slots;
 }
+export function isInventoryItemNew(save, itemId) {
+    return (save.inventoryNewIds ?? []).includes(itemId);
+}
+export function markInventoryItemNew(save, itemId) {
+    const current = save.inventoryNewIds ?? [];
+    if (current.includes(itemId))
+        return save;
+    return { ...save, inventoryNewIds: [...current, itemId] };
+}
+export function clearInventoryItemNew(save, itemId) {
+    const current = save.inventoryNewIds ?? [];
+    if (!current.includes(itemId))
+        return save;
+    return { ...save, inventoryNewIds: current.filter((id) => id !== itemId) };
+}
+export function clearInventoryItemsNew(save, itemIds) {
+    const remove = new Set(itemIds);
+    const current = save.inventoryNewIds ?? [];
+    const next = current.filter((id) => !remove.has(id));
+    if (next.length === current.length)
+        return save;
+    return { ...save, inventoryNewIds: next };
+}
 export function organizeInventory(items) {
     const rarityRank = (r) => {
         const i = RARITY_ORDER.indexOf(r);
@@ -76,10 +115,14 @@ export function organizeInventory(items) {
             const rd = rarityRank(b.rarity) - rarityRank(a.rarity);
             if (rd !== 0)
                 return rd;
-            if (b.level !== a.level)
-                return b.level - a.level;
-            if (a.slot !== b.slot)
-                return a.slot.localeCompare(b.slot);
+            if (b.itemLevel !== a.itemLevel)
+                return b.itemLevel - a.itemLevel;
+            const slotA = getGearSlot(a);
+            const slotB = getGearSlot(b);
+            if (slotA !== slotB)
+                return slotA.localeCompare(slotB);
+            if (a.gearType !== b.gearType)
+                return a.gearType.localeCompare(b.gearType);
             return a.id.localeCompare(b.id);
         }
         if (a.type === 'material' && b.type === 'material') {
@@ -97,13 +140,28 @@ export function organizeInventory(items) {
 }
 export function addGearOrMaterial(save, item) {
     const limits = getInventoryLimits(save);
-    if (countGearAndMaterials(save) >= limits.gearMaterialCapacity) {
-        return { error: 'inventory_full' };
+    if (item.type === 'gear') {
+        if (countUnequippedGear(save) >= limits.gearCapacity) {
+            return { error: 'inventory_full' };
+        }
     }
-    return { save: { ...save, inventory: [...save.inventory, item] } };
+    else if (countMaterials(save) >= limits.materialCapacity) {
+        return { error: 'material_inventory_full' };
+    }
+    return {
+        save: markInventoryItemNew({ ...save, inventory: [...save.inventory, item] }, item.id),
+    };
 }
 export function addContract(save, item) {
-    return { save: { ...save, inventory: [...save.inventory, item] } };
+    const append = (s) => markInventoryItemNew({ ...s, inventory: [...s.inventory, item] }, item.id);
+    if (inventoryConfig.contractsUncapped) {
+        return { save: append(save) };
+    }
+    const limits = getInventoryLimits(save);
+    if (countContracts(save) >= limits.contractCapacity) {
+        return { error: 'contract_inventory_full' };
+    }
+    return { save: append(save) };
 }
 export function addChestToSlots(save, chestId) {
     const limits = getInventoryLimits(save);
@@ -130,6 +188,10 @@ export function migrateSave(snapshot) {
     }
     if (!save.inventoryLockedIds)
         save.inventoryLockedIds = [];
+    if (!save.inventoryNewIds)
+        save.inventoryNewIds = [];
+    const invIds = new Set(save.inventory.map((i) => i.id));
+    save.inventoryNewIds = save.inventoryNewIds.filter((id) => invIds.has(id));
     if (typeof save.ascensionCount !== 'number')
         save.ascensionCount = 0;
     if (!save.idleMode)
@@ -137,6 +199,13 @@ export function migrateSave(snapshot) {
     if (!save.lastClearedStageId) {
         save.lastClearedStageId = save.activeStageId ?? '1-1-normal';
     }
+    save.inventory = save.inventory.map((item) => {
+        if (item.type !== 'gear')
+            return item;
+        if ('gearType' in item && Array.isArray(item.baseStats))
+            return item;
+        return migrateLegacyGearItem(item);
+    });
     // Recalcula o bônus stat_all a partir dos nós comprados (mantém saves
     // antigos consistentes quando os valores da árvore são rebalanceados).
     let statBonus = 0;
@@ -147,6 +216,14 @@ export function migrateSave(snapshot) {
         }
     }
     save.covilStatBonus = statBonus;
+    if ((save.saveVersion ?? 1) < 2) {
+        save = migrateMonstersAscension(save);
+        save.monsters = save.monsters.map((m) => normalizeMonster(m));
+        save.saveVersion = 2;
+    }
+    else {
+        save.monsters = save.monsters.map((m) => normalizeMonster(m));
+    }
     const chestsInInv = save.inventory.filter((i) => i.type === 'chest');
     if (chestsInInv.length === 0)
         return save;

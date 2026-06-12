@@ -12,8 +12,16 @@ export * from './sync.js';
 export * from './inventory.js';
 export * from './offline.js';
 export * from './ascension.js';
+export * from './gear.js';
+export * from './monster-skills.js';
 
-import { countGearAndMaterials, getInventoryLimits, isGearEquipped } from './inventory.js';
+import { canMonsterEquipGear, getGearSlot } from './gear.js';
+import { countUnequippedGear, getInventoryLimits, isGearEquipped } from './inventory.js';
+import {
+  applyContractAscension,
+  createMonsterFromContract,
+  findMonsterBySpecies,
+} from './monster-skills.js';
 
 export function equipGear(
   save: import('./types.js').SaveSnapshot,
@@ -25,6 +33,10 @@ export function equipGear(
   const monster = save.monsters.find((m) => m.instanceId === monsterId);
   if (!monster) return { error: 'monster_not_found' };
 
+  if (!canMonsterEquipGear(monster.speciesId, gear)) {
+    return { error: 'species_incompatible' };
+  }
+
   if (isGearEquipped(save, gearId)) {
     const owner = save.monsters.find((m) =>
       Object.values(m.gear).includes(gearId)
@@ -34,7 +46,7 @@ export function equipGear(
     }
   }
 
-  const slot = gear.slot;
+  const slot = getGearSlot(gear);
   const monsters = save.monsters.map((m) => {
     const nextGear = { ...m.gear };
     for (const s of ['weapon', 'armor', 'accessory'] as const) {
@@ -52,29 +64,14 @@ export function addMonsterFromContract(
   save: import('./types.js').SaveSnapshot,
   payload: { speciesId: string; geneSeed: string; rarity: string }
 ): import('./types.js').SaveSnapshot {
-  const id =
-    typeof crypto !== 'undefined' && crypto.randomUUID
-      ? crypto.randomUUID()
-      : `id_${Date.now()}`;
-  const monster = {
-    instanceId: id,
-    speciesId: payload.speciesId as import('./types.js').SpeciesId,
-    level: 1,
-    xp: 0,
-    geneSeed: payload.geneSeed,
-    rarity: payload.rarity as import('./types.js').Rarity,
-    gear: {},
-  };
-  let formation = [...save.formation];
-  const empty = formation.findIndex((s) => s === null);
-  if (empty >= 0 && empty < save.formationSlots) {
-    formation[empty] = id;
+  if (findMonsterBySpecies(save, payload.speciesId as import('./types.js').SpeciesId)) {
+    return save;
   }
-  return {
-    ...save,
-    monsters: [...save.monsters, monster],
-    formation,
-  };
+  return createMonsterFromContract(save, {
+    speciesId: payload.speciesId as import('./types.js').SpeciesId,
+    geneSeed: payload.geneSeed,
+    rarity: payload.rarity,
+  });
 }
 
 export function removeContractFromInventory(
@@ -98,13 +95,13 @@ export function activateContract(
   if (!save.speciesUnlocked.includes(contract.speciesId)) {
     return { error: 'species_locked' };
   }
-  let next = addMonsterFromContract(save, {
+  const next = applyContractAscension(save, {
     speciesId: contract.speciesId,
     geneSeed: contract.geneSeed,
     rarity: contract.rarity,
   });
-  next = removeContractFromInventory(next, contractId);
-  return next;
+  if ('error' in next) return next;
+  return removeContractFromInventory(next, contractId);
 }
 
 export function unequipGear(
@@ -116,7 +113,7 @@ export function unequipGear(
   if (!monster?.gear[slot]) return save;
 
   const limits = getInventoryLimits(save);
-  if (countGearAndMaterials(save) >= limits.gearMaterialCapacity) {
+  if (countUnequippedGear(save) >= limits.gearCapacity) {
     return { error: 'inventory_full' };
   }
 

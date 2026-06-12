@@ -12,7 +12,7 @@ export function createNewSave(steamId: string): SaveSnapshot {
   const starterId = uuid();
   const base: SaveSnapshot = {
     steamId,
-    saveVersion: 1,
+    saveVersion: 2,
     lastSyncAt: new Date().toISOString(),
     covilRunesUnlocked: [],
     formationSlots: 1,
@@ -33,6 +33,9 @@ export function createNewSave(steamId: string): SaveSnapshot {
         level: 1,
         xp: 0,
         gear: {},
+        stars: 0,
+        skillUpgrades: {},
+        activeSkills: [],
       },
     ],
     inventory: [],

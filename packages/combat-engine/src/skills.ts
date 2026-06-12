@@ -25,16 +25,32 @@ export function getSkillDef(id: string): SkillDefinition | undefined {
   return SKILL_MAP.get(id);
 }
 
+/** Resolve skill com overrides do unit (upgrades de ascensão). */
+export function resolveSkillDef(
+  unit: CombatUnit | undefined,
+  id: string
+): SkillDefinition | undefined {
+  return unit?.skillOverrides?.[id] ?? SKILL_MAP.get(id);
+}
+
 /** Mods passivos de aura definidos em skills.json (fonte única para passivas). */
 export function getAuraMods(skillId: string): NonNullable<SkillDefinition['auraMods']> {
   return SKILL_MAP.get(skillId)?.auraMods ?? [];
+}
+
+/** Aura mods efetivos (com overrides do unit quando presentes). */
+export function getAuraModsForUnit(
+  unit: CombatUnit | undefined,
+  skillId: string
+): NonNullable<SkillDefinition['auraMods']> {
+  return resolveSkillDef(unit, skillId)?.auraMods ?? [];
 }
 
 export function getActiveSkills(unit: CombatUnit): SkillDefinition[] {
   const ids = unit.skillIds ?? [];
   const level = unit.level ?? 1;
   return ids
-    .map((id) => SKILL_MAP.get(id))
+    .map((id) => resolveSkillDef(unit, id))
     .filter((s): s is SkillDefinition => {
       if (!s) return false;
       if (s.cooldownSec <= 0 && s.damageMultiplier <= 0 && !s.healMultiplier) return false;
@@ -144,7 +160,7 @@ function emitDamage(
   delivery: Delivery,
   element: Element,
   skillId?: string,
-  extra?: { crit?: boolean; blocked?: boolean }
+  extra?: { crit?: boolean; blocked?: boolean; mitigated?: number }
 ): void {
   events.push({
     type: 'damage',
@@ -174,8 +190,10 @@ export function tickPendingTraps(
     }
     const owner = units.find((u) => u.id === trap.ownerId);
     if (!owner) continue;
-    const targets = selectTargets(owner, getSkillDef(trap.skillId)!, units).length
-      ? selectTargets(owner, getSkillDef(trap.skillId)!, units)
+    const trapSkill = resolveSkillDef(owner, trap.skillId);
+    if (!trapSkill) continue;
+    const targets = selectTargets(owner, trapSkill, units).length
+      ? selectTargets(owner, trapSkill, units)
       : living(units, owner.team === 'player' ? 'enemy' : 'player').filter(
           (e) => distance(trap.x, trap.y, e.x, e.y) <= (DELIVERY_AOE_RADIUS.trap ?? 14)
         );
@@ -285,7 +303,13 @@ export function tryCastSkill(
     for (const t of targets) {
       const amount = Math.floor(computeFinalStat(t.stats, 'maxHp') * skill.healMultiplier);
       units = healUnit(units, t.id, amount);
-      events.push({ type: 'heal', targetId: t.id, amount, skillId: skill.id });
+      events.push({
+        type: 'heal',
+        targetId: t.id,
+        amount,
+        sourceId: caster.id,
+        skillId: skill.id,
+      });
       hitTargets.push(t.id);
     }
   } else if (skill.damageMultiplier > 0) {
@@ -321,6 +345,7 @@ export function tryCastSkill(
       emitDamage(events, caster, t, result.damage, skill.delivery, skill.element, skill.id, {
         crit: result.crit,
         blocked: result.blocked,
+        mitigated: result.mitigated,
       });
       hitTargets.push(t.id);
     }

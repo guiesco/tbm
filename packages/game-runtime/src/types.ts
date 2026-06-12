@@ -17,13 +17,55 @@ export type SpeciesId =
 
 export type IdleMode = 'advance' | 'repeat';
 
+export type GearSlot = 'weapon' | 'armor' | 'accessory';
+
+export type GearType =
+  | 'claw'
+  | 'fang'
+  | 'shell'
+  | 'carapace'
+  | 'hide'
+  | 'gloves'
+  | 'boots'
+  | 'amulet'
+  | 'ring'
+  | 'bracer'
+  | 'orb'
+  | 'tome'
+  | 'bolt'
+  | 'trap_core'
+  | 'stinger'
+  | 'helmet'
+  | 'tail_guard'
+  | 'nest_charm'
+  | 'earring'
+  | 'relic';
+
+export interface StatModifier {
+  stat: string;
+  modType: 'flat' | 'additive' | 'multiplicative';
+  value: number;
+  source?:
+    | 'base'
+    | 'item'
+    | 'attribute'
+    | 'passive'
+    | 'covil'
+    | 'status'
+    | 'buff'
+    | 'environment';
+}
+
 export interface GearItem {
   id: string;
   type: 'gear';
-  slot: 'weapon' | 'armor' | 'accessory';
+  gearType: GearType;
   rarity: Rarity;
-  level: number;
-  stats: { attackDamage?: number; maxHp?: number; armor?: number };
+  itemLevel: number;
+  baseStats: StatModifier[];
+  /** Tags de espécie permitidas (interseção com allowedGearTags da espécie). */
+  allowedSpeciesTags?: string[];
+  proceduralKey?: string;
   /** Lab: marca (+10% stats, uma vez por item). */
   marked?: boolean;
   /** Lab: runa gravada (bônus flat, uma vez por item). */
@@ -56,6 +98,39 @@ export interface ContractItem {
 
 export type InventoryItem = GearItem | MaterialItem | ChestItem | ContractItem;
 
+/** Alvo de skill (espelha combat-engine SkillTarget). */
+export type SkillTarget =
+  | 'front_enemy'
+  | 'lowest_hp_enemy'
+  | 'nearest_enemy'
+  | 'all_enemies_in_range'
+  | 'front_player'
+  | 'lowest_hp_player'
+  | 'all_players_in_range'
+  | 'self'
+  | 'all_enemies';
+
+export type SkillUpgradeKind =
+  | 'damageMultiplier'
+  | 'cooldownSec'
+  | 'healMultiplier'
+  | 'auraMod'
+  | 'target'
+  | 'aoeRadius';
+
+export type SkillUpgradePick =
+  | { kind: 'damageMultiplier' }
+  | { kind: 'cooldownSec' }
+  | { kind: 'healMultiplier' }
+  | { kind: 'auraMod'; stat: string }
+  | { kind: 'target' }
+  | { kind: 'aoeRadius' };
+
+export interface SkillUpgradeState {
+  level: number;
+  picks: SkillUpgradePick[];
+}
+
 export interface MonsterInstance {
   instanceId: string;
   speciesId: SpeciesId;
@@ -64,6 +139,11 @@ export interface MonsterInstance {
   geneSeed?: string;
   rarity?: Rarity;
   gear: { weapon?: string; armor?: string; accessory?: string };
+  /** Ascensão via contratos: 0–5, orçamento total de upgrades de skill. */
+  stars: number;
+  skillUpgrades: Record<string, SkillUpgradeState>;
+  /** Loadout de skills ativas (cooldown > 0) escolhidas pelo jogador. */
+  activeSkills: string[];
 }
 
 export interface SaveSnapshot {
@@ -86,6 +166,8 @@ export interface SaveSnapshot {
   inventory: InventoryItem[];
   chestSlots: (ChestItem | null)[];
   inventoryLockedIds?: string[];
+  /** IDs de itens ainda não vistos no inventário (marca visual até hover). */
+  inventoryNewIds?: string[];
   covilStatBonus: number;
   sessionGold: number;
   sessionXp: number;
@@ -131,6 +213,33 @@ export interface CombatVfx {
   ttlMs: number;
 }
 
+export interface CombatUnitStatsEntry {
+  unitId: string;
+  label: string;
+  team: 'player' | 'enemy';
+  alive: boolean;
+  damageDealt: number;
+  healingDone: number;
+  damageDefended: number;
+}
+
+export interface DropLogEntry {
+  id: string;
+  timestamp: number;
+  enemyLabel: string;
+  gold: number;
+  /** XP concedido a cada monstro da formação neste kill. */
+  xpPerMonster: number;
+  chestId?: string;
+}
+
+export interface DropLogTotals {
+  kills: number;
+  gold: number;
+  xp: number;
+  chests: number;
+}
+
 export interface CombatSessionView {
   phase: 'idle' | 'fighting' | 'wave_clear' | 'stage_clear' | 'defeat';
   stageId: string;
@@ -142,4 +251,7 @@ export interface CombatSessionView {
   units: CombatUnitView[];
   floaters: CombatFloatingText[];
   vfx: CombatVfx[];
+  combatStats: CombatUnitStatsEntry[];
+  dropLog: DropLogEntry[];
+  dropTotals: DropLogTotals;
 }

@@ -107,6 +107,7 @@ body {
 
 /* ===== Combat view ===== */
 .combat-view {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -121,8 +122,290 @@ body {
 
 .combat-stats {
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 6px;
   font-size: var(--font-min);
+}
+
+.combat-log-btn {
+  margin-left: auto;
+  padding: 1px 6px;
+  font-size: var(--font-min);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--fg);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.combat-log-btn.active,
+.combat-log-btn:hover {
+  border-color: var(--accent);
+  color: var(--fg-bright);
+}
+
+.combat-log-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  background: #1a1b26f2;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  animation: panel-in 0.14s ease-out;
+}
+
+.combat-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.combat-log-tabs,
+.combat-log-mode-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px 6px;
+  flex-shrink: 0;
+}
+
+.combat-log-tabs button,
+.combat-log-mode-toggle button {
+  flex: 1;
+  padding: 2px 6px;
+  font-size: var(--font-min);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.combat-log-tabs button.active,
+.combat-log-mode-toggle button.active {
+  border-color: var(--accent);
+  background: var(--bg-active);
+  color: var(--fg-bright);
+}
+
+.combat-log-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 6px 6px;
+}
+
+.combat-log-empty {
+  color: var(--fg-dim);
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.combat-log-table-wrap {
+  overflow: auto;
+}
+
+.combat-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-min);
+}
+
+.combat-log-table th,
+.combat-log-table td {
+  padding: 2px 4px;
+  text-align: left;
+  border-bottom: 1px solid #41486855;
+}
+
+.combat-log-table th {
+  color: var(--fg-dim);
+  font-weight: 500;
+}
+
+.combat-log-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.combat-log-table td.damage {
+  color: var(--red);
+}
+
+.combat-log-table td.heal {
+  color: var(--green);
+}
+
+.combat-log-table td.defend {
+  color: var(--cyan);
+}
+
+.combat-log-table tr.ally td:first-child {
+  color: var(--accent);
+}
+
+.combat-log-table tr.enemy td:first-child {
+  color: var(--red);
+}
+
+.combat-log-section td {
+  color: var(--fg-dim);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-top: 6px;
+}
+
+.combat-log-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+  background: var(--fg-dim);
+}
+
+.combat-log-dot.alive {
+  background: var(--green);
+}
+
+.combat-log-dot.dead {
+  background: var(--fg-dim);
+  opacity: 0.5;
+}
+
+.combat-log-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.combat-log-unit-chart {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #41486844;
+}
+
+.combat-log-unit-title {
+  font-size: var(--font-min);
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.combat-log-unit-chart.player .combat-log-unit-title {
+  color: var(--accent);
+}
+
+.combat-log-unit-chart.enemy .combat-log-unit-title {
+  color: var(--red);
+}
+
+.combat-log-mini-bar {
+  display: grid;
+  grid-template-columns: 36px 1fr 32px;
+  gap: 4px;
+  align-items: center;
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+
+.combat-log-mini-label {
+  color: var(--fg-dim);
+}
+
+.combat-log-mini-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.combat-log-bar-track {
+  position: relative;
+  height: 8px;
+  background: var(--bg-raised);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.combat-log-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  min-width: 1px;
+}
+
+.combat-log-bar-fill.damage {
+  background: var(--red);
+  z-index: 3;
+}
+
+.combat-log-bar-fill.heal {
+  background: var(--green);
+  opacity: 0.85;
+  z-index: 2;
+}
+
+.combat-log-bar-fill.defend {
+  background: var(--cyan);
+  opacity: 0.75;
+  z-index: 1;
+}
+
+.combat-log-bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.combat-drop-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--font-min);
+}
+
+.combat-drop-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 6px;
+  background: var(--bg-raised);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.combat-drop-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.combat-drop-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid #41486844;
+}
+
+.combat-drop-enemy {
+  color: var(--fg);
+  flex-shrink: 0;
+}
+
+.combat-drop-loot {
+  color: var(--fg-dim);
+  text-align: right;
 }
 
 .idle-toggle {
@@ -211,6 +494,36 @@ body {
 .panel-row.locked {
   opacity: 0.85;
   border-left: 2px solid var(--yellow);
+}
+
+.panel-row.inventory-new {
+  background: color-mix(in srgb, var(--cyan) 12%, var(--bg-raised));
+  border-radius: var(--radius);
+  animation: inventory-new-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes inventory-new-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cyan) 35%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 0 1px var(--cyan);
+  }
+}
+
+.inventory-new-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--cyan);
+  vertical-align: middle;
 }
 
 /* ===== Arena ===== */
@@ -527,6 +840,72 @@ body {
   background: var(--purple);
 }
 
+.progress-fill.lab {
+  background: var(--cyan, #7dcfff);
+}
+
+.lab-progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.lab-progress-level {
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.lab-max {
+  color: var(--yellow);
+}
+
+.lab-next-unlock {
+  color: var(--cyan, #7dcfff);
+}
+
+.lab-milestones {
+  gap: 2px;
+}
+
+.lab-milestone {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 5px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  font-size: var(--font-min);
+  opacity: 0.55;
+}
+
+.lab-milestone.unlocked {
+  opacity: 1;
+}
+
+.lab-milestone.unlocked .lab-milestone-level {
+  color: var(--green);
+}
+
+.lab-milestone.next {
+  opacity: 1;
+  border-color: var(--cyan, #7dcfff);
+  background: rgba(125, 207, 255, 0.08);
+}
+
+.lab-milestone.next .lab-milestone-level {
+  color: var(--cyan, #7dcfff);
+}
+
+.lab-milestone-level {
+  font-weight: 600;
+}
+
+.lab-milestone-items {
+  color: var(--text-muted, #565f89);
+  line-height: 1.3;
+}
+
 .stage-label,
 .phase-label,
 .event-label {
@@ -804,6 +1183,115 @@ body {
   line-height: 1.35;
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.skill-tooltip {
+  max-width: 220px;
+}
+
+.star-rating {
+  letter-spacing: 1px;
+  color: var(--accent-gold, #e0af68);
+}
+
+.skill-budget {
+  color: var(--accent-teal, #73daca);
+  font-size: var(--font-min);
+}
+
+.skill-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.skill-card {
+  position: relative;
+  padding: 6px 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: var(--font-min);
+}
+
+.skill-card.active-slot {
+  border-color: var(--accent-teal, #73daca);
+  box-shadow: inset 0 0 0 1px rgba(115, 218, 202, 0.25);
+}
+
+.skill-card.passiva {
+  border-left: 3px solid var(--accent-purple, #bb9af7);
+}
+
+.skill-card.ativa {
+  border-left: 3px solid var(--accent-orange, #ff9e64);
+}
+
+.skill-card.base {
+  border-left: 3px solid var(--text-muted, #565f89);
+}
+
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.skill-card-name {
+  font-weight: 600;
+}
+
+.skill-badge {
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.skill-badge-passiva {
+  background: rgba(187, 154, 247, 0.2);
+  color: var(--accent-purple, #bb9af7);
+}
+
+.skill-badge-ativa {
+  background: rgba(255, 158, 100, 0.2);
+  color: var(--accent-orange, #ff9e64);
+}
+
+.skill-badge-base {
+  background: rgba(86, 95, 137, 0.3);
+  color: var(--text-muted, #565f89);
+}
+
+.skill-level {
+  display: block;
+  font-size: 9px;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.skill-slot-btn.active {
+  border-color: var(--accent-teal, #73daca);
+}
+
+.skill-upgrade-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 20px;
+  padding: 0 4px;
+}
+
+.skill-upgrade-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
 }
 
 .gear-tooltip-title {

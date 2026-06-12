@@ -61,6 +61,8 @@ export interface CombatUnit {
   enemyArchetypeId?: string;
   level?: number;
   skillIds?: string[];
+  /** Definições efetivas de skill (upgrades de ascensão). */
+  skillOverrides?: Record<string, SkillDefinition>;
   isBoss?: boolean;
   moveSpeed?: number;
   /** @deprecated use formationSlot */
@@ -120,9 +122,10 @@ export type CombatEvent =
       element: Element;
       crit?: boolean;
       blocked?: boolean;
+      mitigated?: number;
       skillId?: string;
     }
-  | { type: 'heal'; targetId: string; amount: number; skillId?: string }
+  | { type: 'heal'; targetId: string; amount: number; sourceId?: string; skillId?: string }
   | {
       type: 'skill_cast';
       casterId: string;

@@ -1,4 +1,5 @@
 import { balanceConfig, chestLootTables, dropTables } from './data.js';
+import { createGearItem, flattenGearStats, pickGearType, rollGearBaseStats, } from './gear.js';
 import { addChestToSlots, addContract, addGearOrMaterial, } from './inventory.js';
 import { RARITY_ORDER } from './progression.js';
 function uuid() {
@@ -65,15 +66,12 @@ function pickRarity(min, max, rng) {
     const idx = lo + Math.floor(rng() * (hi - lo + 1));
     return RARITY_ORDER[Math.min(idx, RARITY_ORDER.length - 1)];
 }
-/** Stats de gear escalam com o nível do item e a raridade (config gearDropStats). */
-export function rollGearStats(level, rarity, rng) {
-    const cfg = balanceConfig.gearDropStats;
-    const scale = (1 + level * cfg.levelScale) * (cfg.rarityMultiplier[rarity] ?? 1);
-    const attackDamage = Math.max(1, Math.floor((cfg.attackBase + rng() * cfg.attackSpread) * scale));
-    const maxHp = rng() < cfg.hpChance
-        ? Math.max(1, Math.floor((cfg.hpBase + rng() * cfg.hpSpread) * scale))
-        : undefined;
-    return { attackDamage, maxHp };
+/** @deprecated Use rollGearBaseStats via createGearItem. */
+export function rollGearStats(itemLevel, rarity, rng, gearType) {
+    const type = gearType ?? pickGearType(rng);
+    return flattenGearStats({
+        baseStats: rollGearBaseStats(type, itemLevel, rarity, rng),
+    });
 }
 function parseLevelBracket(bracket, rng) {
     if (!bracket)
@@ -110,16 +108,15 @@ function applyLootEntry(save, entry, rng) {
     }
     if (type === 'gear') {
         const rarity = pickRarity(entry.rarityMin ?? 'common', entry.rarityMax ?? 'common', rng);
-        const slots = ['weapon', 'armor', 'accessory'];
-        const level = parseLevelBracket(entry.levelBracket, rng);
-        const item = {
-            id: uuid(),
-            type: 'gear',
-            slot: slots[Math.floor(rng() * slots.length)],
+        const itemLevel = parseLevelBracket(entry.levelBracket, rng);
+        const gearTypePool = entry.gearTypePool;
+        console.log("🚀 ~ applyLootEntry ~ gearTypePool:", gearTypePool);
+        const item = createGearItem({
             rarity,
-            level,
-            stats: rollGearStats(level, rarity, rng),
-        };
+            itemLevel,
+            gearTypePool,
+            rng,
+        });
         const added = addGearOrMaterial(save, item);
         if ('error' in added) {
             return Promise.resolve({ save, gold: 0, error: added.error, message: 'Inventário cheio!' });
@@ -136,7 +133,12 @@ function applyLootEntry(save, entry, rng) {
         };
         const added = addGearOrMaterial(save, item);
         if ('error' in added) {
-            return Promise.resolve({ save, gold: 0, error: added.error, message: 'Inventário cheio!' });
+            return Promise.resolve({
+                save,
+                gold: 0,
+                error: added.error,
+                message: 'Inventário de materiais cheio!',
+            });
         }
         return Promise.resolve({ save: added.save, gold: 0, item });
     }
@@ -153,6 +155,14 @@ function applyLootEntry(save, entry, rng) {
                 geneSeed,
             };
             const added = addContract(save, item);
+            if ('error' in added) {
+                return {
+                    save,
+                    gold: 0,
+                    error: added.error,
+                    message: 'Inventário de contratos cheio!',
+                };
+            }
             return {
                 save: added.save,
                 gold: 0,

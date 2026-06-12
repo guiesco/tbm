@@ -44,7 +44,9 @@
     "attackSpread": 6,
     "hpBase": 5,
     "hpSpread": 12,
-    "hpChance": 0.6,
+    "armorBase": 2,
+    "armorSpread": 5,
+    "accessoryArmorChance": 0.45,
     "levelScale": 0.04,
     "rarityMultiplier": {
       "common": 1,

@@ -1,7 +1,17 @@
 import { balanceConfig, labData } from './data.js';
 import { getCovilBonuses } from './covil.js';
-import { rollGearStats } from './drops.js';
-import { getEquippedGearIds } from './inventory.js';
+import {
+  addFlatBonusToGearStats,
+  boostGearStats,
+  fuseGearBaseStats,
+  gearStatScore,
+  getGearSlot,
+  getGearTypeTags,
+  levelBracketFor,
+  rollGearBaseStats,
+} from './gear.js';
+import { getEquippedGearIds, markInventoryItemNew } from './inventory.js';
+import { applyContractAscension } from './monster-skills.js';
 import { nextRarity, recycleGoldByRarity, RARITY_ORDER } from './progression.js';
 import type {
   ContractItem,
@@ -20,16 +30,97 @@ function uuid(): string {
   return `id_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`;
 }
 
+export const LAB_MAX_LEVEL = 50;
+
+const RARITY_LABELS: Record<string, string> = {
+  common: 'Comum',
+  uncommon: 'Incomum',
+  rare: 'Raro',
+  legendary: 'Lendário',
+  immortal: 'Imortal',
+  arcana: 'Arcana',
+  celestial: 'Celestial',
+};
+
+/** XP necessário para subir do nível `level` para `level + 1`. */
+export function labXpToNextLevel(level: number): number {
+  if (level >= LAB_MAX_LEVEL) return 0;
+  let need = 100;
+  for (let l = 1; l < level; l++) {
+    need = Math.floor(need * 1.2);
+  }
+  return need;
+}
+
+/** XP total acumulado para atingir o nível informado (nível 1 = 0). */
+export function totalLabXpForLevel(level: number): number {
+  let total = 0;
+  let need = 100;
+  for (let l = 1; l < level; l++) {
+    total += need;
+    need = Math.floor(need * 1.2);
+  }
+  return total;
+}
+
+export function getLabXpProgress(labXp: number, labLevel: number): {
+  xpInLevel: number;
+  xpToNext: number;
+  pct: number;
+} {
+  const xpInLevel = labXp - totalLabXpForLevel(labLevel);
+  const xpToNext = labXpToNextLevel(labLevel);
+  const pct = xpToNext > 0 ? Math.min(100, (xpInLevel / xpToNext) * 100) : 100;
+  return { xpInLevel, xpToNext, pct };
+}
+
 function labLevelFromXp(xp: number): number {
   let level = 1;
   let need = 100;
   let rem = xp;
-  while (rem >= need && level < 50) {
+  while (rem >= need && level < LAB_MAX_LEVEL) {
     rem -= need;
     level++;
     need = Math.floor(need * 1.2);
   }
   return level;
+}
+
+export interface LabUnlockItem {
+  id: string;
+  label: string;
+}
+
+export interface LabUnlockMilestone {
+  level: number;
+  items: LabUnlockItem[];
+}
+
+/** Marcos de desbloqueio do Lab agrupados por nível (funções, gates de fusão, etc.). */
+export function getLabUnlockMilestones(): LabUnlockMilestone[] {
+  const byLevel = new Map<number, LabUnlockItem[]>();
+
+  const add = (level: number, id: string, label: string) => {
+    const list = byLevel.get(level) ?? [];
+    if (!list.some((x) => x.id === id)) list.push({ id, label });
+    byLevel.set(level, list);
+  };
+
+  for (const fn of labData.functions) {
+    add(fn.minLabLevel, fn.id, fn.name);
+  }
+  for (const gate of labData.fusionGates) {
+    add(
+      gate.minLabLevel,
+      `fusion_${gate.maxOutputRarity}`,
+      `Fusão até ${RARITY_LABELS[gate.maxOutputRarity] ?? gate.maxOutputRarity}`
+    );
+  }
+  add(labData.monsterFusionUnlockLabLevel, 'monster_fusion', 'Fusão de Monstros');
+
+  return [...byLevel.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([level, items]) => ({ level, items }));
 }
 
 function addLabXp(save: SaveSnapshot, action: string, xpMultiplier = 1): SaveSnapshot {
@@ -60,10 +151,6 @@ export function recycleItem(
   };
   next = addLabXp(next, 'recycle', 1 + covilBonuses.recycleXpPercent);
   return next;
-}
-
-function gearStatScore(g: GearItem): number {
-  return (g.stats.attackDamage ?? 0) + (g.stats.maxHp ?? 0) * 0.5 + (g.stats.armor ?? 0) * 0.5;
 }
 
 function canFuseRarity(save: SaveSnapshot, rarity: Rarity): boolean {
@@ -106,8 +193,10 @@ export function suggestFusionBatch(
   );
   const rarity = candidates[0];
   const pool = [...(byRarity.get(rarity) ?? [])].sort((a, b) => {
-    if (a.level !== b.level) return a.level - b.level;
-    if (a.slot !== b.slot) return a.slot.localeCompare(b.slot);
+    if (a.itemLevel !== b.itemLevel) return a.itemLevel - b.itemLevel;
+    const slotA = getGearSlot(a);
+    const slotB = getGearSlot(b);
+    if (slotA !== slotB) return slotA.localeCompare(slotB);
     return gearStatScore(a) - gearStatScore(b);
   });
 
@@ -136,26 +225,21 @@ export function fuseItems(
   }
 
   const inv = save.inventory.filter((i) => !itemIds.includes(i.id));
-  const fusion = balanceConfig.fusionStats;
-  // Stats do resultado: média dos inputs (ponderada por inputAverageWeight) + roll base.
-  const avgAtk = gears.reduce((s, g) => s + (g.stats.attackDamage ?? 0), 0) / gears.length;
-  const avgHp = gears.reduce((s, g) => s + (g.stats.maxHp ?? 0), 0) / gears.length;
-  const rollAtk = fusion.attackBase + Math.floor(Math.random() * fusion.attackSpread);
-  const rollHp = fusion.hpBase + Math.floor(Math.random() * fusion.hpSpread);
+  const itemLevel = Math.max(...gears.map((g) => g.itemLevel));
+  const { gearType, baseStats } = fuseGearBaseStats(gears, outRarity as Rarity, Math.random);
   const fused: GearItem = {
     id: uuid(),
     type: 'gear',
-    slot: ['weapon', 'armor', 'accessory'][Math.floor(Math.random() * 3)] as GearItem['slot'],
+    gearType,
     rarity: outRarity as GearItem['rarity'],
-    level: Math.max(...gears.map((g) => g.level)),
-    stats: {
-      attackDamage: Math.max(1, Math.floor(avgAtk * fusion.inputAverageWeight) + rollAtk),
-      maxHp: Math.max(1, Math.floor(avgHp * fusion.inputAverageWeight) + rollHp),
-    },
+    itemLevel,
+    baseStats,
+    allowedSpeciesTags: getGearTypeTags(gearType),
+    proceduralKey: `${gearType}:${outRarity}:${levelBracketFor(itemLevel)}:0`,
   };
   inv.push(fused);
 
-  let next: SaveSnapshot = { ...save, inventory: inv };
+  let next: SaveSnapshot = markInventoryItemNew({ ...save, inventory: inv }, fused.id);
   next = addLabXp(next, 'fusion');
   return next;
 }
@@ -262,27 +346,33 @@ export function incubateContract(
     next = withAlpha;
   }
 
-  const monster: MonsterInstance = {
-    instanceId: uuid(),
-    speciesId: contract.speciesId,
-    level: 5,
-    xp: 0,
-    geneSeed: contract.geneSeed,
-    rarity: contract.rarity,
-    gear: {},
-  };
+  const existing = save.monsters.find((m) => m.speciesId === contract.speciesId);
+  let result: SaveSnapshot;
 
-  let result: SaveSnapshot = {
-    ...next,
-    monsters: [...next.monsters, monster],
-    inventory: next.inventory.filter((i) => i.id !== contractId),
-  };
-  const formation = [...result.formation];
-  const empty = formation.findIndex((s) => s === null);
-  if (empty >= 0 && empty < result.formationSlots) {
-    formation[empty] = monster.instanceId;
-    result = { ...result, formation };
+  if (!existing) {
+    const created = applyContractAscension(next, {
+      speciesId: contract.speciesId,
+      geneSeed: contract.geneSeed,
+      rarity: contract.rarity,
+    }, { level: 5 });
+    if ('error' in created) return created;
+    result = {
+      ...created,
+      inventory: created.inventory.filter((i) => i.id !== contractId),
+    };
+  } else {
+    const ascended = applyContractAscension(next, {
+      speciesId: contract.speciesId,
+      geneSeed: contract.geneSeed,
+      rarity: contract.rarity,
+    });
+    if ('error' in ascended) return ascended;
+    result = {
+      ...ascended,
+      inventory: ascended.inventory.filter((i) => i.id !== contractId),
+    };
   }
+
   return addLabXp(result, 'incubate');
 }
 
@@ -307,15 +397,8 @@ export function markGear(
   if ('error' in consumed) return consumed;
 
   const boosted: GearItem = {
-    ...gear,
+    ...boostGearStats(gear, 1.1),
     marked: true,
-    stats: {
-      attackDamage: gear.stats.attackDamage
-        ? Math.ceil(gear.stats.attackDamage * 1.1)
-        : undefined,
-      maxHp: gear.stats.maxHp ? Math.ceil(gear.stats.maxHp * 1.1) : undefined,
-      armor: gear.stats.armor ? Math.ceil(gear.stats.armor * 1.1) : undefined,
-    },
   };
 
   const next = {
@@ -351,7 +434,7 @@ export function cleanseGear(
   const rerolled: GearItem = {
     ...gear,
     marked: false,
-    stats: rollGearStats(gear.level, gear.rarity, rng),
+    baseStats: rollGearBaseStats(gear.gearType, gear.itemLevel, gear.rarity, rng),
   };
 
   const next = {
@@ -413,16 +496,11 @@ export function engraveRune(
   const consumed = consumeMaterial(save, 'rune_ichor', 1);
   if ('error' in consumed) return consumed;
 
-  const bonus = 5 + Math.floor(gear.level * 0.5);
-  const engraved: GearItem = {
-    ...gear,
-    runeEngraved: true,
-    stats: {
-      ...gear.stats,
-      attackDamage: (gear.stats.attackDamage ?? 0) + bonus,
-      armor: (gear.stats.armor ?? 0) + bonus,
-    },
-  };
+  const bonus = 5 + Math.floor(gear.itemLevel * 0.5);
+  const engraved: GearItem = addFlatBonusToGearStats(
+    { ...gear, runeEngraved: true },
+    { attackDamage: bonus, armor: bonus }
+  );
 
   const next = {
     ...consumed,
@@ -520,7 +598,7 @@ export function fuseMonsterContracts(
   const inv = base.inventory.filter((i) => i.id !== contractIdA && i.id !== contractIdB);
   inv.push(child);
 
-  let next: SaveSnapshot = { ...base, inventory: inv };
+  let next: SaveSnapshot = markInventoryItemNew({ ...base, inventory: inv }, child.id);
   next = addLabXp(next, 'fusion');
   return next;
 }

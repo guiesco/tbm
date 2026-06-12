@@ -17,8 +17,36 @@ import {
   balanceConfig,
   totalXpForLevel,
   xpToLevel,
-  rollGearStats,
+  createGearItem,
+  getGearSlot,
 } from '../dist/index.js';
+
+const SLOT_GEAR_TYPE = {
+  weapon: {
+    bulwark: 'claw',
+    sporeling: 'tome',
+    emberling: 'orb',
+    stingwing: 'stinger',
+    trapjaw: 'trap_core',
+    ragehorn: 'fang',
+  },
+  armor: {
+    bulwark: 'carapace',
+    sporeling: 'gloves',
+    emberling: 'hide',
+    stingwing: 'bracer',
+    trapjaw: 'hide',
+    ragehorn: 'hide',
+  },
+  accessory: {
+    bulwark: 'amulet',
+    sporeling: 'nest_charm',
+    emberling: 'ring',
+    stingwing: 'earring',
+    trapjaw: 'amulet',
+    ragehorn: 'relic',
+  },
+};
 
 const TICK_MS = 50;
 const MAX_SIM_MS = 15 * 60 * 1000; // 15 min simulados por stage
@@ -83,16 +111,16 @@ function makeReferenceSave(stageId) {
   // Gear de referência: 3 peças por monstro com level ~ recommendedLevel.
   for (const m of save.monsters) {
     for (const slot of ['weapon', 'armor', 'accessory']) {
-      const id = `gear_${m.instanceId}_${slot}`;
-      save.inventory.push({
-        id,
-        type: 'gear',
-        slot,
+      const gearType = SLOT_GEAR_TYPE[slot][m.speciesId] ?? 'claw';
+      const item = createGearItem({
+        id: `gear_${m.instanceId}_${slot}`,
         rarity: gearRarity,
-        level,
-        stats: rollGearStats(level, gearRarity, rng),
+        itemLevel: level,
+        gearType,
+        rng,
       });
-      m.gear[slot] = id;
+      save.inventory.push(item);
+      m.gear[getGearSlot(item)] = item.id;
     }
   }
 

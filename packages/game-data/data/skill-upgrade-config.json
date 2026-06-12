@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "maxStars": 5,
+  "maxSkillLevel": 5,
+  "deltas": {
+    "damageMultiplier": 0.1,
+    "cooldownSec": -1,
+    "cooldownMinSec": 3,
+    "healMultiplier": 0.05,
+    "auraModValue": 0.02,
+    "aoeRadius": 2
+  },
+  "targetChains": {
+    "enemy": ["front_enemy", "lowest_hp_enemy", "all_enemies_in_range", "all_enemies"],
+    "ally": ["lowest_hp_player", "all_players_in_range"],
+    "self": ["self"]
+  }
+}

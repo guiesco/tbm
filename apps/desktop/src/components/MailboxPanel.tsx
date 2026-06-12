@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
-import { addMonsterFromContract, type SaveSnapshot } from '@tbm/game-runtime';
+import {
+  applyContractAscension,
+  getContractActivationPreview,
+  findMonsterBySpecies,
+  normalizeMonster,
+  type SaveSnapshot,
+} from '@tbm/game-runtime';
 import type { SyncClient } from '@tbm/game-runtime';
-import { speciesName } from '../game/format';
+import { formatStars, speciesName } from '../game/format';
 
 interface MailboxItem {
   steamItemId: string;
@@ -45,14 +51,30 @@ export function MailboxPanel({ save, sync, onUpdate, onToast }: Props) {
               const res = await sync.current?.claimMailbox(item.steamItemId);
               const payload = res?.item?.gamePayload ?? item.gamePayload;
               if (payload?.speciesId && payload.geneSeed) {
-                onUpdate(
-                  addMonsterFromContract(save, {
-                    speciesId: payload.speciesId,
-                    geneSeed: payload.geneSeed,
-                    rarity: payload.rarity ?? 'immortal',
-                  })
-                );
-                onToast(`Monstro ${speciesName(payload.speciesId)} reivindicado!`);
+                const speciesId = payload.speciesId as SaveSnapshot['monsters'][0]['speciesId'];
+                const preview = getContractActivationPreview(save, speciesId);
+                if (preview === 'max_stars') {
+                  onToast(`${speciesName(speciesId)} já está em 5★`);
+                  refresh();
+                  return;
+                }
+                const ascended = applyContractAscension(save, {
+                  speciesId,
+                  geneSeed: payload.geneSeed,
+                  rarity: payload.rarity ?? 'immortal',
+                });
+                if ('error' in ascended) {
+                  onToast(ascended.error === 'max_stars' ? 'Ascensão máxima (5★)' : ascended.error);
+                } else {
+                  onUpdate(ascended);
+                  if (preview === 'create') {
+                    onToast(`${speciesName(speciesId)} desbloqueado (0★)!`);
+                  } else {
+                    const m = findMonsterBySpecies(ascended, speciesId);
+                    const stars = m ? normalizeMonster(m).stars : 0;
+                    onToast(`${speciesName(speciesId)} ascendeu para ${formatStars(stars)}!`);
+                  }
+                }
               } else {
                 onToast('Claim falhou: payload incompleto');
               }

@@ -12,6 +12,8 @@ export * from './sync.js';
 export * from './inventory.js';
 export * from './offline.js';
 export * from './ascension.js';
+export * from './gear.js';
+export * from './monster-skills.js';
 export declare function equipGear(save: import('./types.js').SaveSnapshot, monsterId: string, gearId: string): import('./types.js').SaveSnapshot | {
     error: string;
 };

@@ -1,6 +1,6 @@
 import type { GearItem, InventoryItem, SaveSnapshot } from './types.js';
-/** Stats de gear escalam com o nível do item e a raridade (config gearDropStats). */
-export declare function rollGearStats(level: number, rarity: string, rng: () => number): GearItem['stats'];
+/** @deprecated Use rollGearBaseStats via createGearItem. */
+export declare function rollGearStats(itemLevel: number, rarity: string, rng: () => number, gearType?: GearItem['gearType']): import("./gear.js").FlatGearStats;
 export declare function rollKillDrop(save: SaveSnapshot, dropTableId: string, rng: () => number, dropRatePermille?: number, chestDropBonusPermille?: number): Promise<{
     save: SaveSnapshot;
     item?: InventoryItem;

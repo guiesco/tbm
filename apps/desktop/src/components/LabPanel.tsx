@@ -5,17 +5,32 @@ import {
   engraveRune,
   fuseItems,
   fuseMonsterContracts,
+  getLabUnlockMilestones,
+  getLabXpProgress,
   incubateContract,
+  getContractActivationPreview,
+  findMonsterBySpecies,
+  normalizeMonster,
   isLabFunctionUnlocked,
+  LAB_MAX_LEVEL,
   markGear,
   offerMaterial,
   recycleItem,
   sealContract,
   suggestFusionBatch,
+  getGearSlot,
   getUnequippedGear,
+  type InventoryItem,
   type SaveSnapshot,
 } from '@tbm/game-runtime';
-import { formatLootToast, gearSlotName, rarityLabel, speciesName } from '../game/format';
+import {
+  formatLootToast,
+  formatNumber,
+  gearSlotName,
+  gearTypeName,
+  rarityLabel,
+  speciesName,
+} from '../game/format';
 import { GearTooltip } from './GearTooltip';
 
 interface Props {
@@ -24,13 +39,13 @@ interface Props {
   onToast?: (msg: string) => void;
 }
 
-type Tab = 'recycle' | 'fusion' | 'incubate' | 'forge' | 'offering' | 'monster_fusion';
+type Tab = 'recycle' | 'fusion' | 'incubate' | 'forge' | 'offering' | 'monster_fusion' | 'progress';
 
 const ERROR_MESSAGES: Record<string, string> = {
   item_not_found: 'Item não encontrado',
   contract_not_found: 'Contrato não encontrado',
   contracts_not_found: 'Contratos não encontrados',
-  species_locked: 'Espécie ainda não desbloqueada',
+  max_stars: 'Ascensão máxima (5★)',
   not_gear: 'Apenas gear pode ser reciclado',
   need_9_items: 'Precisa de 9 itens livres',
   no_fusable_rarity: 'Nenhuma raridade fundível (Lab ou quantidade)',
@@ -54,6 +69,16 @@ function describeError(error: string): string {
   return error;
 }
 
+function findAddedItem(before: SaveSnapshot, after: SaveSnapshot): InventoryItem | undefined {
+  const beforeIds = new Set(before.inventory.map((i) => i.id));
+  return after.inventory.find((i) => !beforeIds.has(i.id));
+}
+
+function fusionResultToast(before: SaveSnapshot, after: SaveSnapshot): string {
+  const item = findAddedItem(before, after);
+  return item ? formatLootToast(0, item) : 'Fusão concluída!';
+}
+
 export function LabPanel({ save, onUpdate, onToast }: Props) {
   const [tab, setTab] = useState<Tab>('recycle');
   const [fusionIds, setFusionIds] = useState<string[]>([]);
@@ -70,6 +95,10 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
     }
   };
 
+  const labProgress = getLabXpProgress(save.labXp, save.labLevel);
+  const milestones = getLabUnlockMilestones();
+  const nextMilestone = milestones.find((m) => m.level > save.labLevel);
+
   const tabs: Array<{ id: Tab; label: string; unlocked: boolean }> = [
     { id: 'recycle', label: '♻', unlocked: true },
     { id: 'fusion', label: '⚗', unlocked: true },
@@ -77,6 +106,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
     { id: 'forge', label: '🔨', unlocked: isLabFunctionUnlocked(save, 'mark') },
     { id: 'offering', label: '🔥', unlocked: isLabFunctionUnlocked(save, 'offering') },
     { id: 'monster_fusion', label: '🧬', unlocked: save.labLevel >= 30 },
+    { id: 'progress', label: '📊', unlocked: true },
   ];
 
   const tabTitle: Record<Tab, string> = {
@@ -86,6 +116,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
     forge: 'Forja: marca, limpeza, runa, selo',
     offering: 'Oferenda (Lab 8+)',
     monster_fusion: 'Fusão de Monstros (Lab 30+)',
+    progress: 'Progresso do Lab',
   };
 
   return (
@@ -104,9 +135,63 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
           </button>
         ))}
       </div>
-      <p className="panel-hint">
-        Lab Lv{save.labLevel} — {tabTitle[tab]}
-      </p>
+      {tab !== 'progress' && (
+        <p className="panel-hint">
+          Lab Lv{save.labLevel} — {tabTitle[tab]}
+        </p>
+      )}
+
+      {tab === 'progress' && (
+        <>
+          <div className="lab-progress-header">
+            <span className="lab-progress-level">Lab Lv{save.labLevel}</span>
+            {save.labLevel < LAB_MAX_LEVEL ? (
+              <span className="panel-hint">
+                → Lv{save.labLevel + 1}
+              </span>
+            ) : (
+              <span className="panel-hint lab-max">Nível máximo</span>
+            )}
+          </div>
+          <div className="progress-row" title="XP até o próximo nível do Lab">
+            <span>XP</span>
+            <div className="progress-track">
+              <div className="progress-fill lab" style={{ width: `${labProgress.pct}%` }} />
+            </div>
+            <span>
+              {labProgress.xpToNext > 0
+                ? `${formatNumber(labProgress.xpInLevel)}/${formatNumber(labProgress.xpToNext)}`
+                : 'MAX'}
+            </span>
+          </div>
+          {nextMilestone && (
+            <p className="panel-hint lab-next-unlock">
+              Próximo: Lv{nextMilestone.level} — {nextMilestone.items.map((i) => i.label).join(', ')}
+            </p>
+          )}
+          <hr />
+          <p className="panel-hint">Desbloqueios por nível</p>
+          <div className="panel-scroll lab-milestones">
+            {milestones.map((m) => {
+              const unlocked = save.labLevel >= m.level;
+              const isNext = !unlocked && m.level === nextMilestone?.level;
+              return (
+                <div
+                  key={m.level}
+                  className={`lab-milestone ${unlocked ? 'unlocked' : ''} ${isNext ? 'next' : ''}`}
+                >
+                  <span className="lab-milestone-level">
+                    {unlocked ? '✓' : isNext ? '→' : '○'} Lv{m.level}
+                  </span>
+                  <span className="lab-milestone-items">
+                    {m.items.map((i) => i.label).join(' · ')}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
 
       {tab === 'recycle' && (
         <div className="panel-scroll">
@@ -128,7 +213,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
             >
               <GearTooltip gear={g}>
                 <span>
-                  ♻ {rarityLabel(g.rarity)} {gearSlotName(g.slot)} Lv{g.level}
+                  ♻ {rarityLabel(g.rarity)} {gearTypeName(g.gearType)} Nv{g.itemLevel}
                 </span>
               </GearTooltip>
             </button>
@@ -167,7 +252,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
                 >
                   <GearTooltip gear={g}>
                     <span>
-                      {rarityLabel(g.rarity)} {gearSlotName(g.slot)} Lv{g.level}
+                      {rarityLabel(g.rarity)} {gearTypeName(g.gearType)} ({gearSlotName(getGearSlot(g))}) Nv{g.itemLevel}
                     </span>
                   </GearTooltip>
                 </button>
@@ -183,7 +268,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
               else {
                 setFusionIds([]);
                 onUpdate(r);
-                onToast?.('Fusão concluída!');
+                onToast?.(fusionResultToast(save, r));
               }
             }}
           >
@@ -195,21 +280,44 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
       {tab === 'incubate' && (
         <>
           <p className="panel-hint">
-            Contrato + 🥚 ovo ({countMaterial(save, 'incubate_egg')}) → monstro nível 5.
+            Contrato + 🥚 ovo ({countMaterial(save, 'incubate_egg')}) → desbloqueia (0★, nv.5) ou +1★.
             Arcana+ também consome Pedra de Alfa ({countMaterial(save, 'pedra_alfa')}).
           </p>
           <div className="panel-scroll">
             {contracts.length === 0 && <p className="panel-hint">Nenhum contrato</p>}
             {contracts.map((c) => {
               if (c.type !== 'contract') return null;
+              const preview = getContractActivationPreview(save, c.speciesId);
+              const actionLabel =
+                preview === 'create'
+                  ? 'Desbloquear'
+                  : preview === 'ascend'
+                    ? 'Ascender'
+                    : 'Máx. ★';
               return (
                 <button
                   key={c.id}
                   type="button"
                   className={`panel-btn rarity-${c.rarity}`}
-                  onClick={() => apply(incubateContract(save, c.id), 'Monstro incubado!')}
+                  disabled={preview === 'max_stars'}
+                  onClick={() => {
+                    const before = preview;
+                    const r = incubateContract(save, c.id);
+                    if ('error' in r) {
+                      onToast?.(ERROR_MESSAGES[r.error] ?? r.error);
+                      return;
+                    }
+                    onUpdate(r);
+                    if (before === 'create') {
+                      onToast?.(`${speciesName(c.speciesId)} incubado (0★, nv.5)!`);
+                    } else {
+                      const m = findMonsterBySpecies(r, c.speciesId);
+                      const stars = m ? normalizeMonster(m).stars : 0;
+                      onToast?.(`${speciesName(c.speciesId)} ascendeu para ${stars}★!`);
+                    }
+                  }}
                 >
-                  🥚 Incubar {speciesName(c.speciesId)} ({rarityLabel(c.rarity)})
+                  🥚 {actionLabel} {speciesName(c.speciesId)} ({rarityLabel(c.rarity)})
                 </button>
               );
             })}
@@ -236,7 +344,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
                   <span>
                     {g.marked ? '✦ ' : ''}
                     {g.runeEngraved ? 'ᚱ ' : ''}
-                    {rarityLabel(g.rarity)} {gearSlotName(g.slot)} Lv{g.level}
+                    {rarityLabel(g.rarity)} {gearTypeName(g.gearType)} Nv{g.itemLevel}
                   </span>
                 </GearTooltip>
               </button>
@@ -369,7 +477,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
                 else {
                   setMonsterFusionIds([]);
                   onUpdate(r);
-                  onToast?.('Fusão concluída!');
+                  onToast?.(fusionResultToast(save, r));
                 }
               }}
             >
@@ -388,7 +496,7 @@ export function LabPanel({ save, onUpdate, onToast }: Props) {
                 else {
                   setMonsterFusionIds([]);
                   onUpdate(r);
-                  onToast?.('Fusão garantida concluída!');
+                  onToast?.(fusionResultToast(save, r));
                 }
               }}
             >

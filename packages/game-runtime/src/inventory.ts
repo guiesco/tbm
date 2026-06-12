@@ -1,5 +1,7 @@
 import inventoryConfigJson from '@tbm/game-data/data/inventory-config.json' with { type: 'json' };
 import { covilData } from './data.js';
+import { migrateMonstersAscension, normalizeMonster } from './monster-skills.js';
+import { getGearSlot, migrateLegacyGearItem } from './gear.js';
 import { RARITY_ORDER } from './progression.js';
 import type {
   ChestItem,
@@ -12,6 +14,8 @@ import type {
 
 export const inventoryConfig = inventoryConfigJson as {
   baseGearMaterialCapacity: number;
+  baseMaterialCapacity: number;
+  baseContractCapacity: number;
   baseChestSlots: number;
   maxChestSlots: number;
   contractsUncapped: boolean;
@@ -20,7 +24,9 @@ export const inventoryConfig = inventoryConfigJson as {
 };
 
 export interface InventoryLimits {
-  gearMaterialCapacity: number;
+  gearCapacity: number;
+  materialCapacity: number;
+  contractCapacity: number;
   chestSlotCount: number;
   chestDropBonusPermille: number;
 }
@@ -28,7 +34,7 @@ export interface InventoryLimits {
 export function getInventoryLimits(save: SaveSnapshot): InventoryLimits {
   let extraChestSlots = 0;
   let chestDropBonusPermille = 0;
-  let extraCapacity = 0;
+  let extraGearCapacity = 0;
 
   for (const nodeId of save.covilRunesUnlocked) {
     const node = covilData.nodes.find((n) => n.nodeId === nodeId);
@@ -38,7 +44,7 @@ export function getInventoryLimits(save: SaveSnapshot): InventoryLimits {
       chestDropBonusPermille += Math.round((node.effect.value ?? 0) * 1000);
     }
     if (node.effect.type === 'stash_page') {
-      extraCapacity += inventoryConfig.stashPageSize;
+      extraGearCapacity += inventoryConfig.stashPageSize;
     }
   }
 
@@ -48,18 +54,33 @@ export function getInventoryLimits(save: SaveSnapshot): InventoryLimits {
   );
 
   return {
-    gearMaterialCapacity: inventoryConfig.baseGearMaterialCapacity + extraCapacity,
+    gearCapacity: inventoryConfig.baseGearMaterialCapacity + extraGearCapacity,
+    materialCapacity: inventoryConfig.baseMaterialCapacity,
+    contractCapacity: inventoryConfig.baseContractCapacity,
     chestSlotCount,
     chestDropBonusPermille,
   };
 }
 
-/** Gear desequipado + materiais — itens que ocupam slot do inventário. */
-export function countGearAndMaterials(save: SaveSnapshot): number {
+/** Gear desequipado — ocupa slot do inventário de equipamentos. */
+export function countUnequippedGear(save: SaveSnapshot): number {
   const equipped = getEquippedGearIds(save);
-  return save.inventory.filter(
-    (i) => (i.type === 'gear' && !equipped.has(i.id)) || i.type === 'material'
-  ).length;
+  return save.inventory.filter((i) => i.type === 'gear' && !equipped.has(i.id)).length;
+}
+
+/** Stacks de material no inventário. */
+export function countMaterials(save: SaveSnapshot): number {
+  return save.inventory.filter((i) => i.type === 'material').length;
+}
+
+/** Contratos no inventário. */
+export function countContracts(save: SaveSnapshot): number {
+  return save.inventory.filter((i) => i.type === 'contract').length;
+}
+
+/** @deprecated Use countUnequippedGear — materiais têm limite próprio. */
+export function countGearAndMaterials(save: SaveSnapshot): number {
+  return countUnequippedGear(save);
 }
 
 /** IDs de gear atualmente equipados em algum monstro. */
@@ -102,6 +123,33 @@ export function ensureChestSlotsArray(save: SaveSnapshot): (ChestItem | null)[] 
   return slots;
 }
 
+export function isInventoryItemNew(save: SaveSnapshot, itemId: string): boolean {
+  return (save.inventoryNewIds ?? []).includes(itemId);
+}
+
+export function markInventoryItemNew(save: SaveSnapshot, itemId: string): SaveSnapshot {
+  const current = save.inventoryNewIds ?? [];
+  if (current.includes(itemId)) return save;
+  return { ...save, inventoryNewIds: [...current, itemId] };
+}
+
+export function clearInventoryItemNew(save: SaveSnapshot, itemId: string): SaveSnapshot {
+  const current = save.inventoryNewIds ?? [];
+  if (!current.includes(itemId)) return save;
+  return { ...save, inventoryNewIds: current.filter((id) => id !== itemId) };
+}
+
+export function clearInventoryItemsNew(
+  save: SaveSnapshot,
+  itemIds: string[]
+): SaveSnapshot {
+  const remove = new Set(itemIds);
+  const current = save.inventoryNewIds ?? [];
+  const next = current.filter((id) => !remove.has(id));
+  if (next.length === current.length) return save;
+  return { ...save, inventoryNewIds: next };
+}
+
 export function organizeInventory(items: InventoryItem[]): InventoryItem[] {
   const rarityRank = (r: Rarity) => {
     const i = RARITY_ORDER.indexOf(r as (typeof RARITY_ORDER)[number]);
@@ -112,8 +160,11 @@ export function organizeInventory(items: InventoryItem[]): InventoryItem[] {
     if (a.type === 'gear' && b.type === 'gear') {
       const rd = rarityRank(b.rarity) - rarityRank(a.rarity);
       if (rd !== 0) return rd;
-      if (b.level !== a.level) return b.level - a.level;
-      if (a.slot !== b.slot) return a.slot.localeCompare(b.slot);
+      if (b.itemLevel !== a.itemLevel) return b.itemLevel - a.itemLevel;
+      const slotA = getGearSlot(a);
+      const slotB = getGearSlot(b);
+      if (slotA !== slotB) return slotA.localeCompare(slotB);
+      if (a.gearType !== b.gearType) return a.gearType.localeCompare(b.gearType);
       return a.id.localeCompare(b.id);
     }
     if (a.type === 'material' && b.type === 'material') {
@@ -134,17 +185,36 @@ export function addGearOrMaterial(
   item: GearItem | MaterialItem
 ): { save: SaveSnapshot } | { error: string } {
   const limits = getInventoryLimits(save);
-  if (countGearAndMaterials(save) >= limits.gearMaterialCapacity) {
-    return { error: 'inventory_full' };
+  if (item.type === 'gear') {
+    if (countUnequippedGear(save) >= limits.gearCapacity) {
+      return { error: 'inventory_full' };
+    }
+  } else if (countMaterials(save) >= limits.materialCapacity) {
+    return { error: 'material_inventory_full' };
   }
-  return { save: { ...save, inventory: [...save.inventory, item] } };
+  return {
+    save: markInventoryItemNew(
+      { ...save, inventory: [...save.inventory, item] },
+      item.id
+    ),
+  };
 }
 
 export function addContract(
   save: SaveSnapshot,
   item: Extract<InventoryItem, { type: 'contract' }>
-): { save: SaveSnapshot } {
-  return { save: { ...save, inventory: [...save.inventory, item] } };
+): { save: SaveSnapshot } | { error: string } {
+  const append = (s: SaveSnapshot) =>
+    markInventoryItemNew({ ...s, inventory: [...s.inventory, item] }, item.id);
+
+  if (inventoryConfig.contractsUncapped) {
+    return { save: append(save) };
+  }
+  const limits = getInventoryLimits(save);
+  if (countContracts(save) >= limits.contractCapacity) {
+    return { error: 'contract_inventory_full' };
+  }
+  return { save: append(save) };
 }
 
 export function addChestToSlots(
@@ -176,12 +246,21 @@ export function migrateSave(snapshot: SaveSnapshot): SaveSnapshot {
   }
 
   if (!save.inventoryLockedIds) save.inventoryLockedIds = [];
+  if (!save.inventoryNewIds) save.inventoryNewIds = [];
+  const invIds = new Set(save.inventory.map((i) => i.id));
+  save.inventoryNewIds = save.inventoryNewIds.filter((id) => invIds.has(id));
   if (typeof save.ascensionCount !== 'number') save.ascensionCount = 0;
 
   if (!save.idleMode) save.idleMode = 'repeat';
   if (!save.lastClearedStageId) {
     save.lastClearedStageId = save.activeStageId ?? '1-1-normal';
   }
+
+  save.inventory = save.inventory.map((item) => {
+    if (item.type !== 'gear') return item;
+    if ('gearType' in item && Array.isArray(item.baseStats)) return item;
+    return migrateLegacyGearItem(item as unknown as Record<string, unknown>);
+  });
 
   // Recalcula o bônus stat_all a partir dos nós comprados (mantém saves
   // antigos consistentes quando os valores da árvore são rebalanceados).
@@ -193,6 +272,14 @@ export function migrateSave(snapshot: SaveSnapshot): SaveSnapshot {
     }
   }
   save.covilStatBonus = statBonus;
+
+  if ((save.saveVersion ?? 1) < 2) {
+    save = migrateMonstersAscension(save);
+    save.monsters = save.monsters.map((m) => normalizeMonster(m));
+    save.saveVersion = 2;
+  } else {
+    save.monsters = save.monsters.map((m) => normalizeMonster(m));
+  }
 
   const chestsInInv = save.inventory.filter((i) => i.type === 'chest') as ChestItem[];
   if (chestsInInv.length === 0) return save;

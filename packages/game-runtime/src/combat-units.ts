@@ -1,18 +1,23 @@
 import {
   createUnit,
   computeFinalStat,
-  getAuraMods,
-  getSkillDef,
   rangeForDelivery,
   formationY,
   type CombatUnit,
   type Delivery,
   type Element,
+  type StatId,
   type StatModifier,
 } from '@tbm/combat-engine';
 import { bossScripts, enemiesData, speciesData, balanceConfig } from './data.js';
 import { ascensionStatMultiplier } from './ascension.js';
 import { getCovilBonuses } from './covil.js';
+import {
+  buildSkillOverrides,
+  resolveEffectiveSkill,
+  skillIdsForMonsterInstance,
+  normalizeMonster,
+} from './monster-skills.js';
 import { RARITY_ORDER } from './progression.js';
 import type { MonsterInstance, SaveSnapshot } from './types.js';
 
@@ -24,31 +29,23 @@ function getEnemyArchetype(enemyId: string) {
   return enemiesData.archetypes.find((e) => e.id === enemyId);
 }
 
-/**
- * Skills do monstro respeitando os slots de skill ativa do Covil:
- * auras/ataques-base entram sempre; skills de cooldown ficam limitadas aos
- * N slots (padrão 1; covil_awakening_1 → 2), priorizando as de maior unlockLevel.
- */
+/** @deprecated Use skillIdsForMonsterInstance */
 export function skillIdsForMonster(
   speciesId: string,
   level: number,
-  activeSkillSlots = 1
+  activeSkillSlots = 2
 ): string[] {
-  const species = getSpecies(speciesId);
-  if (!species?.skills) return [];
-  const unlocked = species.skills.filter((s) => s.unlockLevel <= level);
-  const passive: string[] = [];
-  const active: { id: string; unlockLevel: number }[] = [];
-  for (const s of unlocked) {
-    const def = getSkillDef(s.id);
-    if (def && def.cooldownSec > 0) {
-      active.push({ id: s.id, unlockLevel: s.unlockLevel });
-    } else {
-      passive.push(s.id);
-    }
-  }
-  active.sort((a, b) => b.unlockLevel - a.unlockLevel);
-  return [...passive, ...active.slice(0, Math.max(1, activeSkillSlots)).map((s) => s.id)];
+  const stub: MonsterInstance = normalizeMonster({
+    instanceId: 'stub',
+    speciesId: speciesId as MonsterInstance['speciesId'],
+    level,
+    xp: 0,
+    gear: {},
+    stars: 0,
+    skillUpgrades: {},
+    activeSkills: [],
+  });
+  return skillIdsForMonsterInstance(stub, activeSkillSlots);
 }
 
 /** Multiplicador de stats pela raridade do monstro (contratos Immortal+ valem mais). */
@@ -70,9 +67,10 @@ export function buildPlayerUnits(save: SaveSnapshot): CombatUnit[] {
     const species = getSpecies(monster.speciesId);
     if (!species) continue;
 
-    const levelScale = 1 + (monster.level - 1) * balanceConfig.levelScalePerLevel;
+    const m = normalizeMonster(monster);
+    const levelScale = 1 + (m.level - 1) * balanceConfig.levelScalePerLevel;
     const covil = save.covilStatBonus * balanceConfig.covilStatMultiplier;
-    const rarityMult = monsterRarityMultiplier(monster.rarity);
+    const rarityMult = monsterRarityMultiplier(m.rarity);
     const ascMult = ascensionStatMultiplier(save);
     const baseHp = Math.floor(
       (species.baseStats.maxHp ?? 100) * levelScale * (1 + covil) * rarityMult * ascMult
@@ -99,7 +97,6 @@ export function buildPlayerUnits(save: SaveSnapshot): CombatUnit[] {
       },
     ];
 
-    // Branch SE do Covil: bônus aditivos de combate.
     if (covilBonuses.attackPercent > 0) {
       extraMods.push({
         stat: 'attackDamage',
@@ -125,49 +122,36 @@ export function buildPlayerUnits(save: SaveSnapshot): CombatUnit[] {
       });
     }
 
-    const skillIds = skillIdsForMonster(
-      monster.speciesId,
-      monster.level,
-      covilBonuses.activeSkillSlots
-    );
+    const skillIds = skillIdsForMonsterInstance(m, covilBonuses.activeSkillSlots);
+    const skillOverrides = buildSkillOverrides(m);
+
     for (const sid of skillIds) {
-      for (const aura of getAuraMods(sid)) {
+      const upgradeState = m.skillUpgrades[sid];
+      const effective = resolveEffectiveSkill(sid, upgradeState);
+      const auras = effective?.auraMods ?? [];
+      for (const aura of auras) {
         extraMods.push({ ...aura, source: 'passive' });
       }
     }
 
-    for (const gearId of Object.values(monster.gear)) {
+    for (const gearId of Object.values(m.gear)) {
       if (!gearId) continue;
       const gear = save.inventory.find((i) => i.id === gearId && i.type === 'gear');
       if (gear && gear.type === 'gear') {
-        if (gear.stats.attackDamage) {
-          extraMods.push({
-            stat: 'attackDamage',
-            modType: 'flat',
-            value: gear.stats.attackDamage,
-            source: 'item',
-          });
-        }
-        if (gear.stats.maxHp) {
-          extraMods.push({
-            stat: 'maxHp',
-            modType: 'flat',
-            value: gear.stats.maxHp,
-            source: 'item',
-          });
-        }
-        if (gear.stats.armor) {
-          extraMods.push({
-            stat: 'armor',
-            modType: 'flat',
-            value: gear.stats.armor,
-            source: 'item',
-          });
+        for (const mod of gear.baseStats) {
+          if (mod.modType === 'flat') {
+            extraMods.push({
+              stat: mod.stat as StatId,
+              modType: 'flat',
+              value: mod.value,
+              source: 'item',
+            });
+          }
         }
       }
     }
 
-    const u = createUnit(monster.instanceId, 'player', baseHp, baseAtk, extraMods, {
+    const u = createUnit(m.instanceId, 'player', baseHp, baseAtk, extraMods, {
       formationSlot: pos,
       x: 10 + pos * 5,
       y: formationY(pos),
@@ -175,10 +159,11 @@ export function buildPlayerUnits(save: SaveSnapshot): CombatUnit[] {
       delivery,
       attackRange: rangeForDelivery(delivery),
       displayName: species.name,
-      visualId: monster.speciesId,
-      speciesId: monster.speciesId,
-      level: monster.level,
+      visualId: m.speciesId,
+      speciesId: m.speciesId,
+      level: m.level,
       skillIds,
+      skillOverrides,
       moveSpeed,
     });
     units.push(u);
@@ -203,9 +188,10 @@ export function getMonsterCombatPreview(
   const species = getSpecies(monster.speciesId);
   if (!species) return null;
 
-  const levelScale = 1 + (monster.level - 1) * balanceConfig.levelScalePerLevel;
+  const m = normalizeMonster(monster);
+  const levelScale = 1 + (m.level - 1) * balanceConfig.levelScalePerLevel;
   const covil = save.covilStatBonus * balanceConfig.covilStatMultiplier;
-  const rarityMult = monsterRarityMultiplier(monster.rarity);
+  const rarityMult = monsterRarityMultiplier(m.rarity);
   const ascMult = ascensionStatMultiplier(save);
   const hp = Math.floor(
     (species.baseStats.maxHp ?? 100) * levelScale * (1 + covil) * rarityMult * ascMult
@@ -215,19 +201,19 @@ export function getMonsterCombatPreview(
   );
   let armor = species.baseStats.armor ?? 0;
 
-  for (const gearId of Object.values(monster.gear)) {
+  for (const gearId of Object.values(m.gear)) {
     if (!gearId) continue;
     const gear = save.inventory.find((i) => i.id === gearId && i.type === 'gear');
     if (gear && gear.type === 'gear') {
-      armor += gear.stats.armor ?? 0;
+      for (const mod of gear.baseStats) {
+        if (mod.stat === 'armor' && mod.modType === 'flat') {
+          armor += mod.value;
+        }
+      }
     }
   }
 
-  const skills = skillIdsForMonster(
-    monster.speciesId,
-    monster.level,
-    getCovilBonuses(save).activeSkillSlots
-  );
+  const skills = skillIdsForMonsterInstance(m, getCovilBonuses(save).activeSkillSlots);
   return { hp, atk, armor, skills };
 }
 
@@ -272,7 +258,6 @@ export function spawnEnemies(
   const baseAtk = Math.floor((5 + act * 4) * dmgScale * levelFactor);
   const delivery = (arch?.delivery ?? 'melee') as Delivery;
   const element = (arch?.element ?? 'physical') as Element;
-  // Bosses começam com as skills da fase 1 do script; mobs usam as do arquétipo.
   const skillIds = arch?.isBoss
     ? (bossSkillsForHp(enemyId, 1) ?? [])
     : (arch?.skills ?? []);

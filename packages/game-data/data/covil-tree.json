@@ -509,7 +509,7 @@
       "goldCost": 30000,
       "effect": {
         "type": "active_skill_slot",
-        "value": 2
+        "value": 3
       },
       "requires": [
         "covil_command_7"

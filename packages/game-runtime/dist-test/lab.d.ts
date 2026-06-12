@@ -1,4 +1,24 @@
 import type { ContractItem, Rarity, SaveSnapshot } from './types.js';
+export declare const LAB_MAX_LEVEL = 50;
+/** XP necessário para subir do nível `level` para `level + 1`. */
+export declare function labXpToNextLevel(level: number): number;
+/** XP total acumulado para atingir o nível informado (nível 1 = 0). */
+export declare function totalLabXpForLevel(level: number): number;
+export declare function getLabXpProgress(labXp: number, labLevel: number): {
+    xpInLevel: number;
+    xpToNext: number;
+    pct: number;
+};
+export interface LabUnlockItem {
+    id: string;
+    label: string;
+}
+export interface LabUnlockMilestone {
+    level: number;
+    items: LabUnlockItem[];
+}
+/** Marcos de desbloqueio do Lab agrupados por nível (funções, gates de fusão, etc.). */
+export declare function getLabUnlockMilestones(): LabUnlockMilestone[];
 export declare function recycleItem(save: SaveSnapshot, itemId: string): SaveSnapshot | {
     error: string;
 };

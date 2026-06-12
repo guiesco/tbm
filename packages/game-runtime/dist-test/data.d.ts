@@ -33,6 +33,7 @@ export declare const speciesData: {
         name: string;
         unlockGoldCost: number;
         baseStats: Record<string, number>;
+        allowedGearTags: string[];
         element: string;
         baseDelivery?: string;
         skills?: Array<{
@@ -118,7 +119,9 @@ export interface GearDropStatsConfig {
     attackSpread: number;
     hpBase: number;
     hpSpread: number;
-    hpChance: number;
+    armorBase: number;
+    armorSpread: number;
+    accessoryArmorChance: number;
     levelScale: number;
     rarityMultiplier: Record<string, number>;
 }

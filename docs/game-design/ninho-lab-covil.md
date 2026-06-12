@@ -82,7 +82,7 @@ flowchart TB
 5. **Norte** — auto-open common (300s CD) + boss (600s CD)
 6. **NE** — drop chance chests
 7. **SE** — ATK/Armor/Speed party
-8. **Despertar** — 2º slot skill ativa (30.000 gold)
+8. **Despertar** — 3º slot skill ativa (30.000 gold; base 2 slots por criatura)
 
 ### Categorias de nós (197 total)
 
@@ -109,7 +109,7 @@ Custo total da árvore: **~3,09M gold**.
 | `covil_expansion_1` | 8.000 | Path slot 3 |
 | `covil_expansion_2` | 25.000 | Path slot 3 |
 | `covil_command_slot3` | 40.000 | **3º slot formação** |
-| `covil_awakening_1` | 30.000 | **2º slot skill ativa** |
+| `covil_awakening_1` | 30.000 | **3º slot skill ativa** |
 | `covil_stash_20` | 17.500 | Auto-open common chest 300s |
 | `covil_stash_21` | 18.300 | Auto-open boss chest 600s |
 

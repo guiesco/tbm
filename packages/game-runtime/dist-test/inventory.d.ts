@@ -1,6 +1,8 @@
 import type { ChestItem, GearItem, InventoryItem, MaterialItem, SaveSnapshot } from './types.js';
 export declare const inventoryConfig: {
     baseGearMaterialCapacity: number;
+    baseMaterialCapacity: number;
+    baseContractCapacity: number;
     baseChestSlots: number;
     maxChestSlots: number;
     contractsUncapped: boolean;
@@ -8,12 +10,20 @@ export declare const inventoryConfig: {
     chestOverflowGold: number;
 };
 export interface InventoryLimits {
-    gearMaterialCapacity: number;
+    gearCapacity: number;
+    materialCapacity: number;
+    contractCapacity: number;
     chestSlotCount: number;
     chestDropBonusPermille: number;
 }
 export declare function getInventoryLimits(save: SaveSnapshot): InventoryLimits;
-/** Gear desequipado + materiais — itens que ocupam slot do inventário. */
+/** Gear desequipado — ocupa slot do inventário de equipamentos. */
+export declare function countUnequippedGear(save: SaveSnapshot): number;
+/** Stacks de material no inventário. */
+export declare function countMaterials(save: SaveSnapshot): number;
+/** Contratos no inventário. */
+export declare function countContracts(save: SaveSnapshot): number;
+/** @deprecated Use countUnequippedGear — materiais têm limite próprio. */
 export declare function countGearAndMaterials(save: SaveSnapshot): number;
 /** IDs de gear atualmente equipados em algum monstro. */
 export declare function getEquippedGearIds(save: SaveSnapshot): Set<string>;
@@ -21,6 +31,10 @@ export declare function isGearEquipped(save: SaveSnapshot, gearId: string): bool
 /** Gear no inventário que não está equipado em nenhum monstro. */
 export declare function getUnequippedGear(save: SaveSnapshot): GearItem[];
 export declare function ensureChestSlotsArray(save: SaveSnapshot): (ChestItem | null)[];
+export declare function isInventoryItemNew(save: SaveSnapshot, itemId: string): boolean;
+export declare function markInventoryItemNew(save: SaveSnapshot, itemId: string): SaveSnapshot;
+export declare function clearInventoryItemNew(save: SaveSnapshot, itemId: string): SaveSnapshot;
+export declare function clearInventoryItemsNew(save: SaveSnapshot, itemIds: string[]): SaveSnapshot;
 export declare function organizeInventory(items: InventoryItem[]): InventoryItem[];
 export declare function addGearOrMaterial(save: SaveSnapshot, item: GearItem | MaterialItem): {
     save: SaveSnapshot;
@@ -31,6 +45,8 @@ export declare function addContract(save: SaveSnapshot, item: Extract<InventoryI
     type: 'contract';
 }>): {
     save: SaveSnapshot;
+} | {
+    error: string;
 };
 export declare function addChestToSlots(save: SaveSnapshot, chestId: string): {
     save: SaveSnapshot;

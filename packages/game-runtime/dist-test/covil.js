@@ -51,7 +51,7 @@ export function getCovilBonuses(save) {
         recycleGoldPercent: 0,
         monsterXpPercent: 0,
         recycleXpPercent: 0,
-        activeSkillSlots: 1,
+        activeSkillSlots: 2,
         attackPercent: 0,
         armorPercent: 0,
         speedPercent: 0,

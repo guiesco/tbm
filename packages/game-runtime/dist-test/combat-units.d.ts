@@ -1,10 +1,6 @@
 import { type CombatUnit } from '@tbm/combat-engine';
 import type { SaveSnapshot } from './types.js';
-/**
- * Skills do monstro respeitando os slots de skill ativa do Covil:
- * auras/ataques-base entram sempre; skills de cooldown ficam limitadas aos
- * N slots (padrão 1; covil_awakening_1 → 2), priorizando as de maior unlockLevel.
- */
+/** @deprecated Use skillIdsForMonsterInstance */
 export declare function skillIdsForMonster(speciesId: string, level: number, activeSkillSlots?: number): string[];
 /** Multiplicador de stats pela raridade do monstro (contratos Immortal+ valem mais). */
 export declare function monsterRarityMultiplier(rarity?: string): number;

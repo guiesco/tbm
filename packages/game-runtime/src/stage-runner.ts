@@ -25,14 +25,18 @@ import { balanceConfig } from './data.js';
 import type {
   CombatFloatingText,
   CombatSessionView,
+  CombatUnitStatsEntry,
   CombatUnitView,
   CombatVfx,
+  DropLogEntry,
+  DropLogTotals,
   SaveSnapshot,
 } from './types.js';
 
 const FLOATER_TTL_MS = 800;
 const VFX_TTL_MS = 350;
 const MAX_FLOATERS = 20;
+const MAX_DROP_LOG = 40;
 
 export class StageRunner {
   private save: SaveSnapshot;
@@ -53,6 +57,10 @@ export class StageRunner {
   private defeatTimerMs = 0;
   /** Última vez (epoch ms) que cada unidade tomou dano — usado pro hit flash. */
   private lastHitAt: Record<string, number> = {};
+  private combatStats = new Map<string, CombatUnitStatsEntry>();
+  private dropLog: DropLogEntry[] = [];
+  private dropTotals: DropLogTotals = { kills: 0, gold: 0, xp: 0, chests: 0 };
+  private dropLogSeq = 0;
 
   constructor(
     save: SaveSnapshot,
@@ -102,9 +110,77 @@ export class StageRunner {
     }));
   }
 
+  private resetSessionLogs() {
+    this.combatStats.clear();
+    this.dropLog = [];
+    this.dropTotals = { kills: 0, gold: 0, xp: 0, chests: 0 };
+    this.dropLogSeq = 0;
+  }
+
+  private ensureCombatStat(unit: {
+    id: string;
+    team: 'player' | 'enemy';
+    currentHp: number;
+    speciesId?: string;
+    enemyArchetypeId?: string;
+    displayName: string;
+  }): CombatUnitStatsEntry {
+    const existing = this.combatStats.get(unit.id);
+    if (existing) {
+      existing.alive = unit.currentHp > 0;
+      return existing;
+    }
+    const entry: CombatUnitStatsEntry = {
+      unitId: unit.id,
+      label: this.resolveLabel(unit),
+      team: unit.team,
+      alive: unit.currentHp > 0,
+      damageDealt: 0,
+      healingDone: 0,
+      damageDefended: 0,
+    };
+    this.combatStats.set(unit.id, entry);
+    return entry;
+  }
+
+  private aggregateCombatStats(events: CombatEvent[]) {
+    const units = this.combat?.units ?? [];
+    for (const u of units) this.ensureCombatStat(u);
+
+    for (const ev of events) {
+      if (ev.type === 'damage') {
+        const attacker = units.find((u) => u.id === ev.attackerId);
+        const defender = units.find((u) => u.id === ev.targetId);
+        if (attacker) {
+          this.ensureCombatStat(attacker).damageDealt += ev.amount;
+        }
+        if (defender) {
+          const mitigated =
+            ev.mitigated ?? (ev.blocked ? ev.amount : 0);
+          if (mitigated > 0) {
+            this.ensureCombatStat(defender).damageDefended += mitigated;
+          }
+        }
+      } else if (ev.type === 'heal') {
+        const source = ev.sourceId
+          ? units.find((u) => u.id === ev.sourceId)
+          : units.find((u) => u.id === ev.targetId);
+        if (source) {
+          this.ensureCombatStat(source).healingDone += ev.amount;
+        }
+      }
+    }
+
+    for (const u of units) {
+      const entry = this.combatStats.get(u.id);
+      if (entry) entry.alive = u.currentHp > 0;
+    }
+  }
+
   private ingestEvents(events: CombatEvent[]) {
     const now = Date.now();
     const units = this.combat?.units ?? [];
+    this.aggregateCombatStats(events);
 
     for (const ev of events) {
       if (ev.type === 'damage') {
@@ -198,6 +274,12 @@ export class StageRunner {
       units: this.mapUnits(),
       floaters: [...this.floaters],
       vfx: [...this.vfxList],
+      combatStats: [...this.combatStats.values()].sort((a, b) => {
+        if (a.team !== b.team) return a.team === 'player' ? -1 : 1;
+        return b.damageDealt - a.damageDealt;
+      }),
+      dropLog: [...this.dropLog],
+      dropTotals: { ...this.dropTotals },
     };
   }
 
@@ -211,6 +293,7 @@ export class StageRunner {
     this.killCount = 0;
     this.floaters = [];
     this.vfxList = [];
+    this.resetSessionLogs();
     this.spawnWave();
     if (this.phase !== 'stage_clear') {
       this.phase = 'fighting';
@@ -437,6 +520,8 @@ export class StageRunner {
             ttlMs: FLOATER_TTL_MS,
           });
         }
+        const chestId =
+          drop.item?.type === 'chest' ? drop.item.chestId : undefined;
         if (drop.message) {
           this.lastEvent = drop.message;
           this.floaters.push({
@@ -447,6 +532,24 @@ export class StageRunner {
             kind: 'loot',
             ttlMs: FLOATER_TTL_MS,
           });
+        }
+
+        const formationCount = this.save.formation.filter(Boolean).length;
+        const totalXpThisKill = xpPerKill * formationCount;
+        this.dropTotals.kills++;
+        this.dropTotals.gold += totalGold;
+        this.dropTotals.xp += totalXpThisKill;
+        if (chestId) this.dropTotals.chests++;
+        this.dropLog.push({
+          id: `drop_${this.dropLogSeq++}`,
+          timestamp: Date.now(),
+          enemyLabel: this.resolveLabel(u),
+          gold: totalGold,
+          xpPerMonster: xpPerKill,
+          chestId,
+        });
+        if (this.dropLog.length > MAX_DROP_LOG) {
+          this.dropLog = this.dropLog.slice(-MAX_DROP_LOG);
         }
 
         for (const slotId of this.save.formation) {
@@ -461,6 +564,9 @@ export class StageRunner {
             ),
           };
           if (result.leveledUp) this.lastEvent = `${mi.speciesId} nível ${result.level}!`;
+        }
+        if (totalXpThisKill > 0) {
+          this.save = { ...this.save, sessionXp: this.save.sessionXp + totalXpThisKill };
         }
         this.killCount++;
       }

@@ -158,6 +158,7 @@ function performBasicAttack(
       element: attacker.element,
       crit: result.crit,
       blocked: result.blocked,
+      mitigated: result.mitigated,
     });
   }
   return { units: nextUnits, events };
@@ -340,6 +341,7 @@ export function createUnit(
     enemyArchetypeId: opts?.enemyArchetypeId,
     level: opts?.level,
     skillIds: opts?.skillIds ?? [],
+    skillOverrides: opts?.skillOverrides,
     isBoss: opts?.isBoss,
     moveSpeed: opts?.moveSpeed,
     stats: {

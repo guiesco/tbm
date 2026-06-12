@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { CombatSessionView, SaveSnapshot } from '@tbm/game-runtime';
 import { CombatArena } from './CombatArena';
 import { ChestBar } from './ChestBar';
+import { CombatLogPanel } from './CombatLogPanel';
 import { formatNumber } from '../game/format';
 
 interface Props {
@@ -53,6 +54,7 @@ function useCombatBanner(lastEvent?: string): Banner | null {
 
 export function CombatView({ save, view, onSaveUpdate, onToast }: Props) {
   const banner = useCombatBanner(view?.lastEvent);
+  const [showLog, setShowLog] = useState(false);
   const wavePct = view && view.waveTotal > 0 ? (view.waveIndex / view.waveTotal) * 100 : 0;
   const teamHpPct = Math.round((view?.playerHpPct ?? 1) * 100);
 
@@ -61,6 +63,14 @@ export function CombatView({ save, view, onSaveUpdate, onToast }: Props) {
       <div className="combat-stats">
         <span>🪙 {formatNumber(save.currencies.gold)}</span>
         <span>+{formatNumber(save.sessionGold)} sessão</span>
+        <button
+          type="button"
+          className={`combat-log-btn ${showLog ? 'active' : ''}`}
+          title="Log de combate e drops"
+          onClick={() => setShowLog((v) => !v)}
+        >
+          📊 Log
+        </button>
       </div>
       {onSaveUpdate && (
         <ChestBar save={save} onUpdate={onSaveUpdate} onToast={onToast} />
@@ -115,6 +125,7 @@ export function CombatView({ save, view, onSaveUpdate, onToast }: Props) {
         </div>
       )}
       {view?.lastEvent && <p className="event-label">{view.lastEvent}</p>}
+      {showLog && <CombatLogPanel view={view} onClose={() => setShowLog(false)} />}
     </div>
   );
 }

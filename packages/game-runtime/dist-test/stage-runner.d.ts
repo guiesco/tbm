@@ -19,11 +19,18 @@ export declare class StageRunner {
     private defeatTimerMs;
     /** Última vez (epoch ms) que cada unidade tomou dano — usado pro hit flash. */
     private lastHitAt;
+    private combatStats;
+    private dropLog;
+    private dropTotals;
+    private dropLogSeq;
     constructor(save: SaveSnapshot, onSaveChange: (s: SaveSnapshot) => void);
     getSave(): SaveSnapshot;
     setSave(save: SaveSnapshot): void;
     private resolveLabel;
     private mapUnits;
+    private resetSessionLogs;
+    private ensureCombatStat;
+    private aggregateCombatStats;
     private ingestEvents;
     private pruneFloaters;
     getView(): CombatSessionView;
