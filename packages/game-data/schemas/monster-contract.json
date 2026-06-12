@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/monster-contract.json",
+  "title": "MonsterContract",
+  "description": "Item Steam exportado (genes-only). Sem level/xp/skills.",
+  "type": "object",
+  "required": [
+    "speciesId",
+    "rarity",
+    "geneSeed",
+    "innatePassives",
+    "traitRolls",
+    "exportGeneration"
+  ],
+  "properties": {
+    "speciesId": { "$ref": "common.json#/$defs/speciesId" },
+    "rarity": { "$ref": "common.json#/$defs/rarity" },
+    "geneSeed": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "innatePassives": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 4
+    },
+    "traitRolls": { "$ref": "common.json#/$defs/traitRolls" },
+    "exportGeneration": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Incrementa a cada export; anti-dupe"
+    },
+    "visualVariant": { "type": "string" },
+    "boundAccountId": {
+      "type": ["string", "null"],
+      "description": "Opcional: primeira ativação bind 24h anti-lavagem"
+    },
+    "marketScore": {
+      "type": "number",
+      "description": "Estimativa UI; não afeta gameplay"
+    },
+    "steamItemDefId": { "type": "integer" },
+    "steamItemId": { "$ref": "common.json#/$defs/steamItemId" }
+  },
+  "additionalProperties": false
+}

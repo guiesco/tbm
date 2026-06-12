@@ -1,0 +1,90 @@
+{
+  "version": "0.1.0",
+  "description": "Kill drop tables — gold and chest only",
+  "tables": [
+    {
+      "id": "drop_act1_s1_normal",
+      "entries": [
+        { "weight": 850, "dropType": "gold", "goldMin": 5, "goldMax": 15 },
+        { "weight": 150, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s2_normal",
+      "entries": [
+        { "weight": 820, "dropType": "gold", "goldMin": 8, "goldMax": 18 },
+        { "weight": 180, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s3_normal",
+      "entries": [
+        { "weight": 800, "dropType": "gold", "goldMin": 10, "goldMax": 22 },
+        { "weight": 200, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s4_normal",
+      "entries": [
+        { "weight": 780, "dropType": "gold", "goldMin": 12, "goldMax": 25 },
+        { "weight": 220, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s5_normal",
+      "entries": [
+        { "weight": 760, "dropType": "gold", "goldMin": 15, "goldMax": 28 },
+        { "weight": 240, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s6_normal",
+      "entries": [
+        { "weight": 740, "dropType": "gold", "goldMin": 18, "goldMax": 32 },
+        { "weight": 260, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s7_normal",
+      "entries": [
+        { "weight": 720, "dropType": "gold", "goldMin": 20, "goldMax": 35 },
+        { "weight": 280, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s8_normal",
+      "entries": [
+        { "weight": 700, "dropType": "gold", "goldMin": 22, "goldMax": 40 },
+        { "weight": 300, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s9_normal",
+      "entries": [
+        { "weight": 680, "dropType": "gold", "goldMin": 25, "goldMax": 45 },
+        { "weight": 320, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act1_s10_normal",
+      "entries": [
+        { "weight": 700, "dropType": "gold", "goldMin": 50, "goldMax": 120 },
+        { "weight": 300, "dropType": "chest", "chestId": "chest_boss_act1" }
+      ]
+    },
+    {
+      "id": "drop_act1_s1_nightmare",
+      "entries": [
+        { "weight": 800, "dropType": "gold", "goldMin": 12, "goldMax": 28 },
+        { "weight": 200, "dropType": "chest", "chestId": "chest_common" }
+      ]
+    },
+    {
+      "id": "drop_act3_s10_torment",
+      "entries": [
+        { "weight": 650, "dropType": "gold", "goldMin": 200, "goldMax": 500 },
+        { "weight": 350, "dropType": "chest", "chestId": "chest_boss_act3_torment" }
+      ]
+    }
+  ]
+}

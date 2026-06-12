@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "materials": [
+    { "key": "slime_gel", "materialType": "craft", "rarity": "common" },
+    { "key": "covil_shard", "materialType": "craft", "rarity": "rare" },
+    { "key": "void_shard", "materialType": "craft", "rarity": "rare" },
+    { "key": "pedra_alfa", "materialType": "boss_key", "rarity": "rare" },
+    { "key": "mark_spore", "materialType": "mark", "rarity": "uncommon" },
+    { "key": "rune_ichor", "materialType": "rune_grave", "rarity": "immortal" },
+    { "key": "seal_dust", "materialType": "seal", "rarity": "arcana" },
+    { "key": "incubate_egg", "materialType": "incubate", "rarity": "uncommon" },
+    { "key": "fusion_core", "materialType": "fusion", "rarity": "legendary" },
+    { "key": "offering_coin_common", "materialType": "offering_coin", "rarity": "common" },
+    { "key": "offering_coin_legendary", "materialType": "offering_coin", "rarity": "legendary" }
+  ]
+}

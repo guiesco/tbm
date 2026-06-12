@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "tables": [
+    {
+      "id": "chest_common",
+      "entries": [
+        { "weight": 400, "dropType": "gear", "rarityMin": "common", "rarityMax": "uncommon", "levelBracket": "1-15" },
+        { "weight": 130, "dropType": "material", "materialKey": "slime_gel", "rarityMin": "common", "rarityMax": "common" },
+        { "weight": 60, "dropType": "material", "materialKey": "mark_spore", "rarityMin": "uncommon", "rarityMax": "uncommon" },
+        { "weight": 40, "dropType": "material", "materialKey": "incubate_egg", "rarityMin": "uncommon", "rarityMax": "uncommon" },
+        { "weight": 30, "dropType": "material", "materialKey": "offering_coin_common", "rarityMin": "common", "rarityMax": "common" },
+        { "weight": 340, "dropType": "gear", "rarityMin": "uncommon", "rarityMax": "rare", "levelBracket": "1-15" }
+      ]
+    },
+    {
+      "id": "chest_boss_act1",
+      "entries": [
+        { "weight": 330, "dropType": "gear", "rarityMin": "rare", "rarityMax": "legendary", "levelBracket": "1-20" },
+        { "weight": 140, "dropType": "material", "materialKey": "covil_shard", "rarityMin": "rare", "rarityMax": "rare" },
+        { "weight": 60, "dropType": "material", "materialKey": "incubate_egg", "rarityMin": "uncommon", "rarityMax": "uncommon" },
+        { "weight": 40, "dropType": "material", "materialKey": "offering_coin_common", "rarityMin": "common", "rarityMax": "common" },
+        { "weight": 250, "dropType": "monster_contract", "rarityMin": "immortal", "rarityMax": "immortal", "speciesPool": ["bulwark", "sporeling", "emberling", "stingwing", "trapjaw", "ragehorn"] }
+      ]
+    },
+    {
+      "id": "chest_boss_act2",
+      "entries": [
+        { "weight": 360, "dropType": "gear", "rarityMin": "rare", "rarityMax": "legendary", "levelBracket": "10-40" },
+        { "weight": 130, "dropType": "material", "materialKey": "covil_shard", "rarityMin": "rare", "rarityMax": "legendary" },
+        { "weight": 60, "dropType": "material", "materialKey": "incubate_egg", "rarityMin": "uncommon", "rarityMax": "uncommon" },
+        { "weight": 40, "dropType": "material", "materialKey": "fusion_core", "rarityMin": "legendary", "rarityMax": "legendary" },
+        { "weight": 230, "dropType": "monster_contract", "rarityMin": "immortal", "rarityMax": "immortal", "speciesPool": ["bulwark", "sporeling", "emberling", "stingwing", "trapjaw", "ragehorn"] }
+      ]
+    },
+    {
+      "id": "chest_boss_act3",
+      "entries": [
+        { "weight": 330, "dropType": "gear", "rarityMin": "legendary", "rarityMax": "immortal", "levelBracket": "30-70" },
+        { "weight": 130, "dropType": "material", "materialKey": "void_shard", "rarityMin": "rare", "rarityMax": "immortal" },
+        { "weight": 60, "dropType": "material", "materialKey": "rune_ichor", "rarityMin": "immortal", "rarityMax": "immortal" },
+        { "weight": 50, "dropType": "material", "materialKey": "fusion_core", "rarityMin": "legendary", "rarityMax": "legendary" },
+        { "weight": 40, "dropType": "material", "materialKey": "offering_coin_legendary", "rarityMin": "legendary", "rarityMax": "legendary" },
+        { "weight": 250, "dropType": "monster_contract", "rarityMin": "immortal", "rarityMax": "immortal", "speciesPool": ["bulwark", "sporeling", "emberling", "stingwing", "trapjaw", "ragehorn"] }
+      ]
+    },
+    {
+      "id": "chest_boss_act3_torment",
+      "entries": [
+        { "weight": 250, "dropType": "gear", "rarityMin": "legendary", "rarityMax": "arcana", "levelBracket": "70-100" },
+        { "weight": 130, "dropType": "material", "materialKey": "void_shard", "rarityMin": "rare", "rarityMax": "immortal" },
+        { "weight": 70, "dropType": "material", "materialKey": "rune_ichor", "rarityMin": "immortal", "rarityMax": "immortal" },
+        { "weight": 60, "dropType": "material", "materialKey": "seal_dust", "rarityMin": "arcana", "rarityMax": "arcana" },
+        { "weight": 50, "dropType": "material", "materialKey": "fusion_core", "rarityMin": "legendary", "rarityMax": "legendary" },
+        { "weight": 260, "dropType": "monster_contract", "rarityMin": "immortal", "rarityMax": "arcana", "speciesPool": ["bulwark", "sporeling", "emberling", "stingwing", "trapjaw", "ragehorn"] },
+        { "weight": 80, "dropType": "material", "materialKey": "pedra_alfa", "rarityMin": "rare", "rarityMax": "rare" }
+      ]
+    }
+  ]
+}

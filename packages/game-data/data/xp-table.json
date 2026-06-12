@@ -1,0 +1,509 @@
+{
+  "version": "0.2.0",
+  "maxLevel": 100,
+  "curve": "kills-based: xpToNext(L) = targetKills(L) * xpPerKill(L)",
+  "totalKillsToMax": 75838,
+  "actualTotalXp": 143591575,
+  "levels": [
+    {
+      "level": 1,
+      "xpToNext": 600,
+      "xpTotal": 0
+    },
+    {
+      "level": 2,
+      "xpToNext": 900,
+      "xpTotal": 600
+    },
+    {
+      "level": 3,
+      "xpToNext": 1375,
+      "xpTotal": 1500
+    },
+    {
+      "level": 4,
+      "xpToNext": 1950,
+      "xpTotal": 2875
+    },
+    {
+      "level": 5,
+      "xpToNext": 2625,
+      "xpTotal": 4825
+    },
+    {
+      "level": 6,
+      "xpToNext": 3800,
+      "xpTotal": 7450
+    },
+    {
+      "level": 7,
+      "xpToNext": 4950,
+      "xpTotal": 11250
+    },
+    {
+      "level": 8,
+      "xpToNext": 6500,
+      "xpTotal": 16200
+    },
+    {
+      "level": 9,
+      "xpToNext": 8525,
+      "xpTotal": 22700
+    },
+    {
+      "level": 10,
+      "xpToNext": 10800,
+      "xpTotal": 31225
+    },
+    {
+      "level": 11,
+      "xpToNext": 13325,
+      "xpTotal": 42025
+    },
+    {
+      "level": 12,
+      "xpToNext": 16450,
+      "xpTotal": 55350
+    },
+    {
+      "level": 13,
+      "xpToNext": 20250,
+      "xpTotal": 71800
+    },
+    {
+      "level": 14,
+      "xpToNext": 24400,
+      "xpTotal": 92050
+    },
+    {
+      "level": 15,
+      "xpToNext": 28900,
+      "xpTotal": 116450
+    },
+    {
+      "level": 16,
+      "xpToNext": 34200,
+      "xpTotal": 145350
+    },
+    {
+      "level": 17,
+      "xpToNext": 39900,
+      "xpTotal": 179550
+    },
+    {
+      "level": 18,
+      "xpToNext": 46500,
+      "xpTotal": 219450
+    },
+    {
+      "level": 19,
+      "xpToNext": 53550,
+      "xpTotal": 265950
+    },
+    {
+      "level": 20,
+      "xpToNext": 61600,
+      "xpTotal": 319500
+    },
+    {
+      "level": 21,
+      "xpToNext": 70150,
+      "xpTotal": 381100
+    },
+    {
+      "level": 22,
+      "xpToNext": 79200,
+      "xpTotal": 451250
+    },
+    {
+      "level": 23,
+      "xpToNext": 89375,
+      "xpTotal": 530450
+    },
+    {
+      "level": 24,
+      "xpToNext": 100750,
+      "xpTotal": 619825
+    },
+    {
+      "level": 25,
+      "xpToNext": 112725,
+      "xpTotal": 720575
+    },
+    {
+      "level": 26,
+      "xpToNext": 125300,
+      "xpTotal": 833300
+    },
+    {
+      "level": 27,
+      "xpToNext": 139200,
+      "xpTotal": 958600
+    },
+    {
+      "level": 28,
+      "xpToNext": 153750,
+      "xpTotal": 1097800
+    },
+    {
+      "level": 29,
+      "xpToNext": 168950,
+      "xpTotal": 1251550
+    },
+    {
+      "level": 30,
+      "xpToNext": 185600,
+      "xpTotal": 1420500
+    },
+    {
+      "level": 31,
+      "xpToNext": 203775,
+      "xpTotal": 1606100
+    },
+    {
+      "level": 32,
+      "xpToNext": 221850,
+      "xpTotal": 1809875
+    },
+    {
+      "level": 33,
+      "xpToNext": 242375,
+      "xpTotal": 2031725
+    },
+    {
+      "level": 34,
+      "xpToNext": 262800,
+      "xpTotal": 2274100
+    },
+    {
+      "level": 35,
+      "xpToNext": 284900,
+      "xpTotal": 2536900
+    },
+    {
+      "level": 36,
+      "xpToNext": 308750,
+      "xpTotal": 2821800
+    },
+    {
+      "level": 37,
+      "xpToNext": 333450,
+      "xpTotal": 3130550
+    },
+    {
+      "level": 38,
+      "xpToNext": 359000,
+      "xpTotal": 3464000
+    },
+    {
+      "level": 39,
+      "xpToNext": 386425,
+      "xpTotal": 3823000
+    },
+    {
+      "level": 40,
+      "xpToNext": 414750,
+      "xpTotal": 4209425
+    },
+    {
+      "level": 41,
+      "xpToNext": 445050,
+      "xpTotal": 4624175
+    },
+    {
+      "level": 42,
+      "xpToNext": 476300,
+      "xpTotal": 5069225
+    },
+    {
+      "level": 43,
+      "xpToNext": 508500,
+      "xpTotal": 5545525
+    },
+    {
+      "level": 44,
+      "xpToNext": 542800,
+      "xpTotal": 6054025
+    },
+    {
+      "level": 45,
+      "xpToNext": 578100,
+      "xpTotal": 6596825
+    },
+    {
+      "level": 46,
+      "xpToNext": 615600,
+      "xpTotal": 7174925
+    },
+    {
+      "level": 47,
+      "xpToNext": 654150,
+      "xpTotal": 7790525
+    },
+    {
+      "level": 48,
+      "xpToNext": 695000,
+      "xpTotal": 8444675
+    },
+    {
+      "level": 49,
+      "xpToNext": 735675,
+      "xpTotal": 9139675
+    },
+    {
+      "level": 50,
+      "xpToNext": 780000,
+      "xpTotal": 9875350
+    },
+    {
+      "level": 51,
+      "xpToNext": 824150,
+      "xpTotal": 10655350
+    },
+    {
+      "level": 52,
+      "xpToNext": 870750,
+      "xpTotal": 11479500
+    },
+    {
+      "level": 53,
+      "xpToNext": 919875,
+      "xpTotal": 12350250
+    },
+    {
+      "level": 54,
+      "xpToNext": 970200,
+      "xpTotal": 13270125
+    },
+    {
+      "level": 55,
+      "xpToNext": 1021725,
+      "xpTotal": 14240325
+    },
+    {
+      "level": 56,
+      "xpToNext": 1075900,
+      "xpTotal": 15262050
+    },
+    {
+      "level": 57,
+      "xpToNext": 1131325,
+      "xpTotal": 16337950
+    },
+    {
+      "level": 58,
+      "xpToNext": 1188000,
+      "xpTotal": 17469275
+    },
+    {
+      "level": 59,
+      "xpToNext": 1247450,
+      "xpTotal": 18657275
+    },
+    {
+      "level": 60,
+      "xpToNext": 1309750,
+      "xpTotal": 19904725
+    },
+    {
+      "level": 61,
+      "xpToNext": 1371825,
+      "xpTotal": 21214475
+    },
+    {
+      "level": 62,
+      "xpToNext": 1436800,
+      "xpTotal": 22586300
+    },
+    {
+      "level": 63,
+      "xpToNext": 1504750,
+      "xpTotal": 24023100
+    },
+    {
+      "level": 64,
+      "xpToNext": 1574100,
+      "xpTotal": 25527850
+    },
+    {
+      "level": 65,
+      "xpToNext": 1644850,
+      "xpTotal": 27101950
+    },
+    {
+      "level": 66,
+      "xpToNext": 1718700,
+      "xpTotal": 28746800
+    },
+    {
+      "level": 67,
+      "xpToNext": 1794000,
+      "xpTotal": 30465500
+    },
+    {
+      "level": 68,
+      "xpToNext": 1870750,
+      "xpTotal": 32259500
+    },
+    {
+      "level": 69,
+      "xpToNext": 1950725,
+      "xpTotal": 34130250
+    },
+    {
+      "level": 70,
+      "xpToNext": 2032200,
+      "xpTotal": 36080975
+    },
+    {
+      "level": 71,
+      "xpToNext": 2117000,
+      "xpTotal": 38113175
+    },
+    {
+      "level": 72,
+      "xpToNext": 2203350,
+      "xpTotal": 40230175
+    },
+    {
+      "level": 73,
+      "xpToNext": 2291250,
+      "xpTotal": 42433525
+    },
+    {
+      "level": 74,
+      "xpToNext": 2382600,
+      "xpTotal": 44724775
+    },
+    {
+      "level": 75,
+      "xpToNext": 2475550,
+      "xpTotal": 47107375
+    },
+    {
+      "level": 76,
+      "xpToNext": 2572050,
+      "xpTotal": 49582925
+    },
+    {
+      "level": 77,
+      "xpToNext": 2670200,
+      "xpTotal": 52154975
+    },
+    {
+      "level": 78,
+      "xpToNext": 2770000,
+      "xpTotal": 54825175
+    },
+    {
+      "level": 79,
+      "xpToNext": 2873475,
+      "xpTotal": 57595175
+    },
+    {
+      "level": 80,
+      "xpToNext": 2978650,
+      "xpTotal": 60468650
+    },
+    {
+      "level": 81,
+      "xpToNext": 3087600,
+      "xpTotal": 63447300
+    },
+    {
+      "level": 82,
+      "xpToNext": 3198300,
+      "xpTotal": 66534900
+    },
+    {
+      "level": 83,
+      "xpToNext": 3310750,
+      "xpTotal": 69733200
+    },
+    {
+      "level": 84,
+      "xpToNext": 3427100,
+      "xpTotal": 73043950
+    },
+    {
+      "level": 85,
+      "xpToNext": 3545250,
+      "xpTotal": 76471050
+    },
+    {
+      "level": 86,
+      "xpToNext": 3665200,
+      "xpTotal": 80016300
+    },
+    {
+      "level": 87,
+      "xpToNext": 3789175,
+      "xpTotal": 83681500
+    },
+    {
+      "level": 88,
+      "xpToNext": 3915000,
+      "xpTotal": 87470675
+    },
+    {
+      "level": 89,
+      "xpToNext": 4044950,
+      "xpTotal": 91385675
+    },
+    {
+      "level": 90,
+      "xpToNext": 4176800,
+      "xpTotal": 95430625
+    },
+    {
+      "level": 91,
+      "xpToNext": 4310550,
+      "xpTotal": 99607425
+    },
+    {
+      "level": 92,
+      "xpToNext": 4448550,
+      "xpTotal": 103917975
+    },
+    {
+      "level": 93,
+      "xpToNext": 4588500,
+      "xpTotal": 108366525
+    },
+    {
+      "level": 94,
+      "xpToNext": 4730400,
+      "xpTotal": 112955025
+    },
+    {
+      "level": 95,
+      "xpToNext": 4876675,
+      "xpTotal": 117685425
+    },
+    {
+      "level": 96,
+      "xpToNext": 5027400,
+      "xpTotal": 122562100
+    },
+    {
+      "level": 97,
+      "xpToNext": 5177700,
+      "xpTotal": 127589500
+    },
+    {
+      "level": 98,
+      "xpToNext": 5332500,
+      "xpTotal": 132767200
+    },
+    {
+      "level": 99,
+      "xpToNext": 5491875,
+      "xpTotal": 138099700
+    },
+    {
+      "level": 100,
+      "xpToNext": 0,
+      "xpTotal": 143591575
+    }
+  ]
+}

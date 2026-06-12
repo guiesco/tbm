@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/common.json",
+  "title": "TBM Common Types",
+  "$defs": {
+    "rarity": {
+      "type": "string",
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "legendary",
+        "immortal",
+        "arcana",
+        "beyond",
+        "celestial",
+        "divine",
+        "cosmic"
+      ]
+    },
+    "speciesId": {
+      "type": "string",
+      "enum": ["bulwark", "sporeling", "emberling", "stingwing", "trapjaw", "ragehorn"]
+    },
+    "element": {
+      "type": "string",
+      "enum": ["physical", "fire", "cold", "lightning", "chaos", "nature", "all_element"]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["normal", "nightmare", "hell", "torment"]
+    },
+    "statModifier": {
+      "type": "object",
+      "required": ["stat", "modType", "value"],
+      "properties": {
+        "stat": { "type": "string" },
+        "modType": { "type": "string", "enum": ["flat", "additive", "multiplicative"] },
+        "value": { "type": "number" },
+        "source": {
+          "type": "string",
+          "enum": ["base", "item", "attribute", "passive", "covil", "status", "buff", "environment"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "traitRolls": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tier", "value"],
+        "properties": {
+          "tier": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "value": { "type": "number" }
+        }
+      }
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "steamItemId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    }
+  }
+}

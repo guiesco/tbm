@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "description": "Fases por % de HP. Skills referenciam skills.json (engine-compatible). Fases com hpBelow menor são somadas às anteriores quando o HP cai.",
+  "bosses": [
+    {
+      "id": "boss_act1_guardian",
+      "phases": [
+        { "hpBelow": 1.0, "skills": ["boss_guardian_slam", "boss_guardian_quake"] },
+        { "hpBelow": 0.4, "skills": ["boss_guardian_frenzy", "boss_summon_slimes"] }
+      ]
+    },
+    {
+      "id": "boss_act2_hydra",
+      "phases": [
+        { "hpBelow": 1.0, "skills": ["boss_hydra_bite", "boss_hydra_spit"] },
+        { "hpBelow": 0.5, "skills": ["boss_hydra_toxic_pool", "boss_hydra_regrow"] }
+      ]
+    },
+    {
+      "id": "boss_act3_void_maw",
+      "phases": [
+        { "hpBelow": 1.0, "skills": ["boss_void_wave", "boss_void_spawn_larva"] },
+        { "hpBelow": 0.3, "skills": ["boss_void_thunder", "boss_void_call"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/monster-instance.json",
+  "title": "MonsterInstance",
+  "description": "Monstro em jogo; treino local até exportação genes-only.",
+  "type": "object",
+  "required": [
+    "id",
+    "speciesId",
+    "rarity",
+    "geneSeed",
+    "innatePassives",
+    "traitRolls",
+    "level",
+    "xp",
+    "skillPointsAllocated",
+    "equippedGearIds",
+    "createdAt"
+  ],
+  "properties": {
+    "id": { "$ref": "common.json#/$defs/uuid" },
+    "speciesId": { "$ref": "common.json#/$defs/speciesId" },
+    "rarity": { "$ref": "common.json#/$defs/rarity" },
+    "geneSeed": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$",
+      "description": "Seed determinística para validação servidor e rolls"
+    },
+    "innatePassives": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 4
+    },
+    "traitRolls": { "$ref": "common.json#/$defs/traitRolls" },
+    "level": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "xp": { "type": "integer", "minimum": 0 },
+    "skillPointsAllocated": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 20 }
+    },
+    "equippedGearIds": {
+      "type": "array",
+      "items": { "$ref": "common.json#/$defs/uuid" },
+      "maxItems": 12
+    },
+    "formationSlot": { "type": ["integer", "null"], "minimum": 0, "maximum": 2 },
+    "isLocked": { "type": "boolean", "default": false },
+    "isExported": { "type": "boolean", "default": false },
+    "steamItemId": { "$ref": "common.json#/$defs/steamItemId" },
+    "lastDeployedAt": { "type": "string", "format": "date-time" },
+    "exportCooldownUntil": { "type": "string", "format": "date-time" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "visualVariant": { "type": "string" }
+  },
+  "additionalProperties": false
+}

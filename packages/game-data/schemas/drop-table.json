@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/drop-table.json",
+  "title": "DropTable",
+  "type": "object",
+  "required": ["id", "entries"],
+  "properties": {
+    "id": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["weight", "dropType"],
+        "properties": {
+          "weight": { "type": "integer", "minimum": 1 },
+          "dropType": {
+            "type": "string",
+            "enum": ["gear", "material", "gold", "chest", "monster_contract", "boss_key"]
+          },
+          "rarityMin": { "$ref": "common.json#/$defs/rarity" },
+          "rarityMax": { "$ref": "common.json#/$defs/rarity" },
+          "gearTypePool": { "type": "array", "items": { "type": "string" } },
+          "materialKey": { "type": "string" },
+          "goldMin": { "type": "integer" },
+          "goldMax": { "type": "integer" },
+          "chestId": { "type": "string" },
+          "speciesPool": {
+            "type": "array",
+            "items": { "$ref": "common.json#/$defs/speciesId" }
+          },
+          "levelBracket": { "type": "string", "pattern": "^[0-9]+-[0-9]+$" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

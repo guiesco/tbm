@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "effects": [
+    { "id": "poison", "tickDamagePercent": 0.02, "durationSec": 8 },
+    { "id": "burn", "tickDamageFlat": 5, "durationSec": 6, "element": "fire" },
+    { "id": "freeze", "slowPercent": 0.4, "durationSec": 3 },
+    { "id": "stun", "skipActions": true, "durationSec": 1.5 },
+    { "id": "weakness", "damageDealtMultiplier": 0.85, "durationSec": 10 },
+    { "id": "bleed", "tickDamagePercent": 0.03, "durationSec": 5 }
+  ]
+}

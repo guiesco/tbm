@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/stage-definition.json",
+  "title": "StageDefinition",
+  "type": "object",
+  "required": ["id", "act", "stage", "difficulty", "enemyWaves", "dropTableId", "dropRatePermille"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[1-3]-([1-9]|10)-(normal|nightmare|hell|torment)$" },
+    "act": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "stage": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "difficulty": { "$ref": "common.json#/$defs/difficulty" },
+    "displayName": { "type": "string" },
+    "recommendedLevel": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "enemyWaves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["waveIndex", "enemies"],
+        "properties": {
+          "waveIndex": { "type": "integer" },
+          "enemies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["enemyId", "count", "hpScale", "dmgScale"],
+              "properties": {
+                "enemyId": { "type": "string" },
+                "count": { "type": "integer", "minimum": 1 },
+                "hpScale": { "type": "number", "minimum": 0.1 },
+                "dmgScale": { "type": "number", "minimum": 0.1 },
+                "levelOffset": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dropTableId": { "type": "string" },
+    "bossChestId": { "type": ["string", "null"] },
+    "requiresClear": {
+      "type": ["object", "null"],
+      "properties": {
+        "act": { "type": "integer" },
+        "stage": { "type": "integer" },
+        "difficulty": { "$ref": "common.json#/$defs/difficulty" }
+      }
+    },
+    "portalUnlock": { "type": "boolean" },
+    "dropRatePermille": { "type": "integer", "minimum": 0, "maximum": 1000 }
+  },
+  "additionalProperties": true
+}

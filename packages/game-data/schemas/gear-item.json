@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/gear-item.json",
+  "title": "GearItem",
+  "type": "object",
+  "required": ["id", "gearType", "rarity", "itemLevel", "baseStats"],
+  "properties": {
+    "id": { "$ref": "common.json#/$defs/uuid" },
+    "gearType": {
+      "type": "string",
+      "enum": [
+        "claw",
+        "fang",
+        "shell",
+        "carapace",
+        "hide",
+        "gloves",
+        "boots",
+        "amulet",
+        "ring",
+        "bracer",
+        "orb",
+        "tome",
+        "bolt",
+        "trap_core",
+        "stinger",
+        "helmet",
+        "tail_guard",
+        "nest_charm",
+        "earring",
+        "relic"
+      ]
+    },
+    "rarity": { "$ref": "common.json#/$defs/rarity" },
+    "itemLevel": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "baseStats": {
+      "type": "array",
+      "items": { "$ref": "common.json#/$defs/statModifier" }
+    },
+    "allowedSpeciesTags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "markSocket": {
+      "type": ["object", "null"],
+      "properties": {
+        "materialId": { "type": "string" },
+        "stats": { "type": "array", "items": { "$ref": "common.json#/$defs/statModifier" } }
+      }
+    },
+    "runeGraveSocket": { "type": ["object", "null"] },
+    "sealSocket": { "type": ["object", "null"] },
+    "isLocked": { "type": "boolean" },
+    "steamItemDefId": { "type": "integer" },
+    "steamItemId": { "$ref": "common.json#/$defs/steamItemId" },
+    "proceduralKey": {
+      "type": "string",
+      "description": "gearType:rarity:levelBracket:rollIndex"
+    }
+  },
+  "additionalProperties": false
+}

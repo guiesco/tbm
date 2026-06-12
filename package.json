@@ -1,0 +1,27 @@
+{
+  "name": "task-bar-monsters",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/desktop",
+    "services/api",
+    "tools/itemdef-generator"
+  ],
+  "scripts": {
+    "generate:data": "npm run generate:all -w @tbm/game-data",
+    "validate:data": "npm run validate -w @tbm/game-data",
+    "test:combat": "npm run test:manual -w @tbm/combat-engine",
+    "generate:itemdefs": "npm run generate -w @tbm/itemdef-generator -- --dry-run",
+    "api:dev": "npm run dev -w @tbm/api",
+    "build:engine": "npm run build -w @tbm/combat-engine",
+    "build:runtime": "npm run build -w @tbm/game-runtime",
+    "test:runtime": "npm run test -w @tbm/game-runtime",
+    "sim:balance": "npm run sim:balance -w @tbm/game-runtime",
+    "dev:desktop": "npm run tauri:dev -w @tbm/desktop",
+    "dev:play": "concurrently -k \"npm run api:dev\" \"npm run dev:desktop\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

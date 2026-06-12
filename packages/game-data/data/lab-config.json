@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "unlockAccountLevel": 4,
+  "functions": [
+    { "id": "fusion", "name": "Fusão", "minLabLevel": 1, "maxInputItems": 9 },
+    { "id": "recycle", "name": "Reciclagem", "minLabLevel": 1 },
+    { "id": "incubate", "name": "Incubação", "minLabLevel": 3 },
+    { "id": "mark", "name": "Marcas", "minLabLevel": 5, "minGearRarity": "uncommon" },
+    { "id": "cleanse", "name": "Limpeza", "minLabLevel": 5 },
+    { "id": "offering", "name": "Oferenda", "minLabLevel": 8 },
+    { "id": "rune_grave", "name": "Runas gravadas", "minLabLevel": 10, "minGearRarity": "immortal" },
+    { "id": "seal", "name": "Selos", "minLabLevel": 15, "minGearRarity": "arcana" }
+  ],
+  "fusionGates": [
+    { "maxOutputRarity": "legendary", "minLabLevel": 1 },
+    { "maxOutputRarity": "immortal", "minLabLevel": 10 },
+    { "maxOutputRarity": "arcana", "minLabLevel": 25 },
+    { "maxOutputRarity": "celestial", "minLabLevel": 50 }
+  ],
+  "monsterFusionUnlockLabLevel": 30,
+  "xpPerAction": { "fusion": 25, "recycle": 5, "incubate": 40, "mark": 15, "rune_grave": 30, "seal": 50, "cleanse": 10, "offering": 20 }
+}

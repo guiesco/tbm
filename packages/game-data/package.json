@@ -1,0 +1,20 @@
+{
+  "name": "@tbm/game-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./data/*": "./data/*"
+  },
+  "scripts": {
+    "generate:stages": "node scripts/generate-stages.mjs",
+    "generate:covil": "node scripts/generate-covil-tree.mjs",
+    "generate:xp": "node scripts/generate-xp-table.mjs",
+    "generate:all": "npm run generate:stages && npm run generate:covil && npm run generate:xp",
+    "validate": "node scripts/validate-schemas.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "levelScalePerLevel": 0.08,
+  "covilStatMultiplier": 1.0,
+  "goldPerKillBase": 5,
+  "goldPerKillPerStage": 3,
+  "goldPerKillPerAct": 5,
+  "goldPerKillMaxBase": 15,
+  "goldPerKillMaxPerStage": 5,
+  "goldPerKillMaxPerAct": 10,
+  "xpPerKillBase": 50,
+  "xpPerKillPerStageLevel": 25,
+  "stageClearBonusBase": 60,
+  "stageClearBonusPerStage": 15,
+  "stageClearDifficultyMult": {
+    "normal": 1,
+    "nightmare": 1.4,
+    "hell": 1.9,
+    "torment": 2.6
+  },
+  "monsterFusionMinLabLevel": 30,
+  "monsterRarityStatBonusPerTier": 0.06,
+  "ascensionStatBonusPerMark": 0.1,
+  "ascensionRewardBonusPerMark": 0.1,
+  "recycleGoldByRarity": {
+    "common": 10,
+    "uncommon": 25,
+    "rare": 80,
+    "legendary": 250,
+    "immortal": 800,
+    "arcana": 2500,
+    "celestial": 8000
+  },
+  "exportTaxByRarity": {
+    "common": 500,
+    "uncommon": 1000,
+    "rare": 2500,
+    "legendary": 5000,
+    "immortal": 10000,
+    "arcana": 25000,
+    "celestial": 50000
+  },
+  "gearDropStats": {
+    "attackBase": 2,
+    "attackSpread": 6,
+    "hpBase": 5,
+    "hpSpread": 12,
+    "hpChance": 0.6,
+    "levelScale": 0.04,
+    "rarityMultiplier": {
+      "common": 1,
+      "uncommon": 1.2,
+      "rare": 1.5,
+      "legendary": 2,
+      "immortal": 2.7,
+      "arcana": 3.6,
+      "celestial": 5
+    }
+  },
+  "fusionStats": {
+    "inputAverageWeight": 0.7,
+    "attackBase": 3,
+    "attackSpread": 6,
+    "hpBase": 6,
+    "hpSpread": 10
+  }
+}

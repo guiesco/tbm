@@ -1,0 +1,9 @@
+{
+  "version": "0.1.0",
+  "baseGearMaterialCapacity": 24,
+  "baseChestSlots": 4,
+  "maxChestSlots": 12,
+  "contractsUncapped": true,
+  "stashPageSize": 24,
+  "chestOverflowGold": 25
+}

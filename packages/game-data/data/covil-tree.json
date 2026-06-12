@@ -1,0 +1,2406 @@
+{
+  "version": "0.1.0",
+  "nodeCount": 197,
+  "nodes": [
+    {
+      "nodeId": "covil_war_1",
+      "branchId": "center_war",
+      "goldCost": 100,
+      "effect": {
+        "type": "unlock_branch"
+      },
+      "requires": []
+    },
+    {
+      "nodeId": "covil_war_2",
+      "branchId": "center_war",
+      "goldCost": 900,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_1"
+      ]
+    },
+    {
+      "nodeId": "covil_war_3",
+      "branchId": "center_war",
+      "goldCost": 1300,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_2"
+      ]
+    },
+    {
+      "nodeId": "covil_war_4",
+      "branchId": "center_war",
+      "goldCost": 1700,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_3"
+      ]
+    },
+    {
+      "nodeId": "covil_war_5",
+      "branchId": "center_war",
+      "goldCost": 2100,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_4"
+      ]
+    },
+    {
+      "nodeId": "covil_war_6",
+      "branchId": "center_war",
+      "goldCost": 2500,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_5"
+      ]
+    },
+    {
+      "nodeId": "covil_war_7",
+      "branchId": "center_war",
+      "goldCost": 2900,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_6"
+      ]
+    },
+    {
+      "nodeId": "covil_war_8",
+      "branchId": "center_war",
+      "goldCost": 3300,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_7"
+      ]
+    },
+    {
+      "nodeId": "covil_war_9",
+      "branchId": "center_war",
+      "goldCost": 3700,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_8"
+      ]
+    },
+    {
+      "nodeId": "covil_war_10",
+      "branchId": "center_war",
+      "goldCost": 4100,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_9"
+      ]
+    },
+    {
+      "nodeId": "covil_war_11",
+      "branchId": "center_war",
+      "goldCost": 4500,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_10"
+      ]
+    },
+    {
+      "nodeId": "covil_war_12",
+      "branchId": "center_war",
+      "goldCost": 4900,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_11"
+      ]
+    },
+    {
+      "nodeId": "covil_war_13",
+      "branchId": "center_war",
+      "goldCost": 5300,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_12"
+      ]
+    },
+    {
+      "nodeId": "covil_war_14",
+      "branchId": "center_war",
+      "goldCost": 5700,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_13"
+      ]
+    },
+    {
+      "nodeId": "covil_war_15",
+      "branchId": "center_war",
+      "goldCost": 6100,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_14"
+      ]
+    },
+    {
+      "nodeId": "covil_war_16",
+      "branchId": "center_war",
+      "goldCost": 6500,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "gold"
+      },
+      "requires": [
+        "covil_war_15"
+      ]
+    },
+    {
+      "nodeId": "covil_war_17",
+      "branchId": "center_war",
+      "goldCost": 6900,
+      "effect": {
+        "type": "offline_reward_percent",
+        "value": 0.06,
+        "stat": "xp"
+      },
+      "requires": [
+        "covil_war_16"
+      ]
+    },
+    {
+      "nodeId": "covil_growth_1",
+      "branchId": "south_expansion",
+      "goldCost": 200,
+      "effect": {
+        "type": "stat_all",
+        "stat": "maxHp",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_war_1"
+      ]
+    },
+    {
+      "nodeId": "covil_command_1",
+      "branchId": "south_command",
+      "goldCost": 2500,
+      "effect": {
+        "type": "formation_slot",
+        "value": 2
+      },
+      "requires": [
+        "covil_growth_1"
+      ]
+    },
+    {
+      "nodeId": "covil_command_2",
+      "branchId": "south_command",
+      "goldCost": 6000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.019
+      },
+      "requires": [
+        "covil_command_1"
+      ]
+    },
+    {
+      "nodeId": "covil_command_3",
+      "branchId": "south_command",
+      "goldCost": 7500,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.020999999999999998
+      },
+      "requires": [
+        "covil_command_2"
+      ]
+    },
+    {
+      "nodeId": "covil_command_4",
+      "branchId": "south_command",
+      "goldCost": 9000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.023
+      },
+      "requires": [
+        "covil_command_3"
+      ]
+    },
+    {
+      "nodeId": "covil_command_5",
+      "branchId": "south_command",
+      "goldCost": 10500,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_command_4"
+      ]
+    },
+    {
+      "nodeId": "covil_command_6",
+      "branchId": "south_command",
+      "goldCost": 12000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.027
+      },
+      "requires": [
+        "covil_command_5"
+      ]
+    },
+    {
+      "nodeId": "covil_command_7",
+      "branchId": "south_command",
+      "goldCost": 13500,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.028999999999999998
+      },
+      "requires": [
+        "covil_command_6"
+      ]
+    },
+    {
+      "nodeId": "covil_command_8",
+      "branchId": "south_command",
+      "goldCost": 15000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.031
+      },
+      "requires": [
+        "covil_command_7"
+      ]
+    },
+    {
+      "nodeId": "covil_command_9",
+      "branchId": "south_command",
+      "goldCost": 16500,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.033
+      },
+      "requires": [
+        "covil_command_8"
+      ]
+    },
+    {
+      "nodeId": "covil_command_10",
+      "branchId": "south_command",
+      "goldCost": 18000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackDamage",
+        "value": 0.035
+      },
+      "requires": [
+        "covil_command_9"
+      ]
+    },
+    {
+      "nodeId": "covil_expansion_1",
+      "branchId": "south_expansion",
+      "goldCost": 8000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "armor",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_command_5"
+      ]
+    },
+    {
+      "nodeId": "covil_expansion_2",
+      "branchId": "south_expansion",
+      "goldCost": 18000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "movementSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_expansion_1"
+      ]
+    },
+    {
+      "nodeId": "covil_command_slot3",
+      "branchId": "south_command",
+      "goldCost": 40000,
+      "effect": {
+        "type": "formation_slot",
+        "value": 3
+      },
+      "requires": [
+        "covil_expansion_2"
+      ]
+    },
+    {
+      "nodeId": "covil_command_11",
+      "branchId": "south_command",
+      "goldCost": 27000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_slot3"
+      ]
+    },
+    {
+      "nodeId": "covil_command_12",
+      "branchId": "south_command",
+      "goldCost": 29000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "castSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_11"
+      ]
+    },
+    {
+      "nodeId": "covil_command_13",
+      "branchId": "south_command",
+      "goldCost": 31000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_12"
+      ]
+    },
+    {
+      "nodeId": "covil_command_14",
+      "branchId": "south_command",
+      "goldCost": 33000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "castSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_13"
+      ]
+    },
+    {
+      "nodeId": "covil_command_15",
+      "branchId": "south_command",
+      "goldCost": 35000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_14"
+      ]
+    },
+    {
+      "nodeId": "covil_command_16",
+      "branchId": "south_command",
+      "goldCost": 37000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "castSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_15"
+      ]
+    },
+    {
+      "nodeId": "covil_command_17",
+      "branchId": "south_command",
+      "goldCost": 39000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "attackSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_16"
+      ]
+    },
+    {
+      "nodeId": "covil_command_18",
+      "branchId": "south_command",
+      "goldCost": 41000,
+      "effect": {
+        "type": "stat_all",
+        "stat": "castSpeed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_command_17"
+      ]
+    },
+    {
+      "nodeId": "covil_awakening_1",
+      "branchId": "south_command",
+      "goldCost": 30000,
+      "effect": {
+        "type": "active_skill_slot",
+        "value": 2
+      },
+      "requires": [
+        "covil_command_7"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_1",
+      "branchId": "northwest_gold",
+      "goldCost": 2500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_war_2"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_2",
+      "branchId": "northwest_gold",
+      "goldCost": 3500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_1"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_3",
+      "branchId": "northwest_gold",
+      "goldCost": 4500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_gold_2"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_4",
+      "branchId": "northwest_gold",
+      "goldCost": 5500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_gold_3"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_5",
+      "branchId": "northwest_gold",
+      "goldCost": 6500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_gold_4"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_6",
+      "branchId": "northwest_gold",
+      "goldCost": 7500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_gold_5"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_7",
+      "branchId": "northwest_gold",
+      "goldCost": 8500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_6"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_8",
+      "branchId": "northwest_gold",
+      "goldCost": 9500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_gold_7"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_9",
+      "branchId": "northwest_gold",
+      "goldCost": 10500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_gold_8"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_10",
+      "branchId": "northwest_gold",
+      "goldCost": 11500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_gold_9"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_11",
+      "branchId": "northwest_gold",
+      "goldCost": 12500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_gold_10"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_12",
+      "branchId": "northwest_gold",
+      "goldCost": 13500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_11"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_13",
+      "branchId": "northwest_gold",
+      "goldCost": 14500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_gold_12"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_14",
+      "branchId": "northwest_gold",
+      "goldCost": 15500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_gold_13"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_15",
+      "branchId": "northwest_gold",
+      "goldCost": 16500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_gold_14"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_16",
+      "branchId": "northwest_gold",
+      "goldCost": 17500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_gold_15"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_17",
+      "branchId": "northwest_gold",
+      "goldCost": 18500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_16"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_18",
+      "branchId": "northwest_gold",
+      "goldCost": 19500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_gold_17"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_19",
+      "branchId": "northwest_gold",
+      "goldCost": 20500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_gold_18"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_20",
+      "branchId": "northwest_gold",
+      "goldCost": 21500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_gold_19"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_21",
+      "branchId": "northwest_gold",
+      "goldCost": 22500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_gold_20"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_22",
+      "branchId": "northwest_gold",
+      "goldCost": 23500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_21"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_23",
+      "branchId": "northwest_gold",
+      "goldCost": 24500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_gold_22"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_24",
+      "branchId": "northwest_gold",
+      "goldCost": 25500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_gold_23"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_25",
+      "branchId": "northwest_gold",
+      "goldCost": 26500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_gold_24"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_26",
+      "branchId": "northwest_gold",
+      "goldCost": 27500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_gold_25"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_27",
+      "branchId": "northwest_gold",
+      "goldCost": 28500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_26"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_28",
+      "branchId": "northwest_gold",
+      "goldCost": 29500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_gold_27"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_29",
+      "branchId": "northwest_gold",
+      "goldCost": 30500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_gold_28"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_30",
+      "branchId": "northwest_gold",
+      "goldCost": 31500,
+      "effect": {
+        "type": "gold_per_kill",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_gold_29"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_31",
+      "branchId": "northwest_gold",
+      "goldCost": 32500,
+      "effect": {
+        "type": "gold_boss",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_gold_30"
+      ]
+    },
+    {
+      "nodeId": "covil_gold_32",
+      "branchId": "northwest_gold",
+      "goldCost": 33500,
+      "effect": {
+        "type": "recycle_gold_bonus",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_gold_31"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_1",
+      "branchId": "northeast_chest",
+      "goldCost": 2300,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_war_2"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_2",
+      "branchId": "northeast_chest",
+      "goldCost": 3100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_1"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_3",
+      "branchId": "northeast_chest",
+      "goldCost": 3900,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_chest_2"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_4",
+      "branchId": "northeast_chest",
+      "goldCost": 4700,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_chest_3"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_5",
+      "branchId": "northeast_chest",
+      "goldCost": 5500,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_chest_4"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_6",
+      "branchId": "northeast_chest",
+      "goldCost": 6300,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_chest_5"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_7",
+      "branchId": "northeast_chest",
+      "goldCost": 7100,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_6"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_8",
+      "branchId": "northeast_chest",
+      "goldCost": 7900,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_chest_7"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_9",
+      "branchId": "northeast_chest",
+      "goldCost": 8700,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_chest_8"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_10",
+      "branchId": "northeast_chest",
+      "goldCost": 9500,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_chest_9"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_11",
+      "branchId": "northeast_chest",
+      "goldCost": 10300,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_chest_10"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_12",
+      "branchId": "northeast_chest",
+      "goldCost": 11100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_11"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_13",
+      "branchId": "northeast_chest",
+      "goldCost": 11900,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_chest_12"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_14",
+      "branchId": "northeast_chest",
+      "goldCost": 12700,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_chest_13"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_15",
+      "branchId": "northeast_chest",
+      "goldCost": 13500,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_chest_14"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_16",
+      "branchId": "northeast_chest",
+      "goldCost": 14300,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_chest_15"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_17",
+      "branchId": "northeast_chest",
+      "goldCost": 15100,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_16"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_18",
+      "branchId": "northeast_chest",
+      "goldCost": 15900,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_chest_17"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_19",
+      "branchId": "northeast_chest",
+      "goldCost": 16700,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_chest_18"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_20",
+      "branchId": "northeast_chest",
+      "goldCost": 17500,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_chest_19"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_21",
+      "branchId": "northeast_chest",
+      "goldCost": 18300,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_chest_20"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_22",
+      "branchId": "northeast_chest",
+      "goldCost": 19100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_21"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_23",
+      "branchId": "northeast_chest",
+      "goldCost": 19900,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_chest_22"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_24",
+      "branchId": "northeast_chest",
+      "goldCost": 20700,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_chest_23"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_25",
+      "branchId": "northeast_chest",
+      "goldCost": 21500,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_chest_24"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_26",
+      "branchId": "northeast_chest",
+      "goldCost": 22300,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_chest_25"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_27",
+      "branchId": "northeast_chest",
+      "goldCost": 23100,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_26"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_28",
+      "branchId": "northeast_chest",
+      "goldCost": 23900,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_chest_27"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_29",
+      "branchId": "northeast_chest",
+      "goldCost": 24700,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_chest_28"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_30",
+      "branchId": "northeast_chest",
+      "goldCost": 25500,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_chest_29"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_31",
+      "branchId": "northeast_chest",
+      "goldCost": 26300,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_chest_30"
+      ]
+    },
+    {
+      "nodeId": "covil_chest_32",
+      "branchId": "northeast_chest",
+      "goldCost": 27100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_chest_31"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_1",
+      "branchId": "southwest_xp",
+      "goldCost": 2300,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_war_2"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_2",
+      "branchId": "southwest_xp",
+      "goldCost": 3100,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_1"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_3",
+      "branchId": "southwest_xp",
+      "goldCost": 3900,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_xp_2"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_4",
+      "branchId": "southwest_xp",
+      "goldCost": 4700,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_xp_3"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_5",
+      "branchId": "southwest_xp",
+      "goldCost": 5500,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_xp_4"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_6",
+      "branchId": "southwest_xp",
+      "goldCost": 6300,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_xp_5"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_7",
+      "branchId": "southwest_xp",
+      "goldCost": 7100,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_6"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_8",
+      "branchId": "southwest_xp",
+      "goldCost": 7900,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_xp_7"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_9",
+      "branchId": "southwest_xp",
+      "goldCost": 8700,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_xp_8"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_10",
+      "branchId": "southwest_xp",
+      "goldCost": 9500,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_xp_9"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_11",
+      "branchId": "southwest_xp",
+      "goldCost": 10300,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_xp_10"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_12",
+      "branchId": "southwest_xp",
+      "goldCost": 11100,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_11"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_13",
+      "branchId": "southwest_xp",
+      "goldCost": 11900,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_xp_12"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_14",
+      "branchId": "southwest_xp",
+      "goldCost": 12700,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_xp_13"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_15",
+      "branchId": "southwest_xp",
+      "goldCost": 13500,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_xp_14"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_16",
+      "branchId": "southwest_xp",
+      "goldCost": 14300,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_xp_15"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_17",
+      "branchId": "southwest_xp",
+      "goldCost": 15100,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_16"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_18",
+      "branchId": "southwest_xp",
+      "goldCost": 15900,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_xp_17"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_19",
+      "branchId": "southwest_xp",
+      "goldCost": 16700,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_xp_18"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_20",
+      "branchId": "southwest_xp",
+      "goldCost": 17500,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_xp_19"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_21",
+      "branchId": "southwest_xp",
+      "goldCost": 18300,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_xp_20"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_22",
+      "branchId": "southwest_xp",
+      "goldCost": 19100,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_21"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_23",
+      "branchId": "southwest_xp",
+      "goldCost": 19900,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_xp_22"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_24",
+      "branchId": "southwest_xp",
+      "goldCost": 20700,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_xp_23"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_25",
+      "branchId": "southwest_xp",
+      "goldCost": 21500,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_xp_24"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_26",
+      "branchId": "southwest_xp",
+      "goldCost": 22300,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_xp_25"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_27",
+      "branchId": "southwest_xp",
+      "goldCost": 23100,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_26"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_28",
+      "branchId": "southwest_xp",
+      "goldCost": 23900,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_xp_27"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_29",
+      "branchId": "southwest_xp",
+      "goldCost": 24700,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_xp_28"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_30",
+      "branchId": "southwest_xp",
+      "goldCost": 25500,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_xp_29"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_31",
+      "branchId": "southwest_xp",
+      "goldCost": 26300,
+      "effect": {
+        "type": "recycle_xp_bonus",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_xp_30"
+      ]
+    },
+    {
+      "nodeId": "covil_xp_32",
+      "branchId": "southwest_xp",
+      "goldCost": 27100,
+      "effect": {
+        "type": "monster_xp",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_xp_31"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_1",
+      "branchId": "southeast_combat",
+      "goldCost": 2300,
+      "effect": {
+        "type": "armor",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_war_2"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_2",
+      "branchId": "southeast_combat",
+      "goldCost": 3100,
+      "effect": {
+        "type": "speed",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_1"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_3",
+      "branchId": "southeast_combat",
+      "goldCost": 3900,
+      "effect": {
+        "type": "attack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_combat_2"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_4",
+      "branchId": "southeast_combat",
+      "goldCost": 4700,
+      "effect": {
+        "type": "armor",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_combat_3"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_5",
+      "branchId": "southeast_combat",
+      "goldCost": 5500,
+      "effect": {
+        "type": "speed",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_combat_4"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_6",
+      "branchId": "southeast_combat",
+      "goldCost": 6300,
+      "effect": {
+        "type": "attack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_combat_5"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_7",
+      "branchId": "southeast_combat",
+      "goldCost": 7100,
+      "effect": {
+        "type": "armor",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_6"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_8",
+      "branchId": "southeast_combat",
+      "goldCost": 7900,
+      "effect": {
+        "type": "speed",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_combat_7"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_9",
+      "branchId": "southeast_combat",
+      "goldCost": 8700,
+      "effect": {
+        "type": "attack",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_combat_8"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_10",
+      "branchId": "southeast_combat",
+      "goldCost": 9500,
+      "effect": {
+        "type": "armor",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_combat_9"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_11",
+      "branchId": "southeast_combat",
+      "goldCost": 10300,
+      "effect": {
+        "type": "speed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_combat_10"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_12",
+      "branchId": "southeast_combat",
+      "goldCost": 11100,
+      "effect": {
+        "type": "attack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_11"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_13",
+      "branchId": "southeast_combat",
+      "goldCost": 11900,
+      "effect": {
+        "type": "armor",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_combat_12"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_14",
+      "branchId": "southeast_combat",
+      "goldCost": 12700,
+      "effect": {
+        "type": "speed",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_combat_13"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_15",
+      "branchId": "southeast_combat",
+      "goldCost": 13500,
+      "effect": {
+        "type": "attack",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_combat_14"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_16",
+      "branchId": "southeast_combat",
+      "goldCost": 14300,
+      "effect": {
+        "type": "armor",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_combat_15"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_17",
+      "branchId": "southeast_combat",
+      "goldCost": 15100,
+      "effect": {
+        "type": "speed",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_16"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_18",
+      "branchId": "southeast_combat",
+      "goldCost": 15900,
+      "effect": {
+        "type": "attack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_combat_17"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_19",
+      "branchId": "southeast_combat",
+      "goldCost": 16700,
+      "effect": {
+        "type": "armor",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_combat_18"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_20",
+      "branchId": "southeast_combat",
+      "goldCost": 17500,
+      "effect": {
+        "type": "speed",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_combat_19"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_21",
+      "branchId": "southeast_combat",
+      "goldCost": 18300,
+      "effect": {
+        "type": "attack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_combat_20"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_22",
+      "branchId": "southeast_combat",
+      "goldCost": 19100,
+      "effect": {
+        "type": "armor",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_21"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_23",
+      "branchId": "southeast_combat",
+      "goldCost": 19900,
+      "effect": {
+        "type": "speed",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_combat_22"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_24",
+      "branchId": "southeast_combat",
+      "goldCost": 20700,
+      "effect": {
+        "type": "attack",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_combat_23"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_25",
+      "branchId": "southeast_combat",
+      "goldCost": 21500,
+      "effect": {
+        "type": "armor",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_combat_24"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_26",
+      "branchId": "southeast_combat",
+      "goldCost": 22300,
+      "effect": {
+        "type": "speed",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_combat_25"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_27",
+      "branchId": "southeast_combat",
+      "goldCost": 23100,
+      "effect": {
+        "type": "attack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_26"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_28",
+      "branchId": "southeast_combat",
+      "goldCost": 23900,
+      "effect": {
+        "type": "armor",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_combat_27"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_29",
+      "branchId": "southeast_combat",
+      "goldCost": 24700,
+      "effect": {
+        "type": "speed",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_combat_28"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_30",
+      "branchId": "southeast_combat",
+      "goldCost": 25500,
+      "effect": {
+        "type": "attack",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_combat_29"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_31",
+      "branchId": "southeast_combat",
+      "goldCost": 26300,
+      "effect": {
+        "type": "armor",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_combat_30"
+      ]
+    },
+    {
+      "nodeId": "covil_combat_32",
+      "branchId": "southeast_combat",
+      "goldCost": 27100,
+      "effect": {
+        "type": "speed",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_combat_31"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_1",
+      "branchId": "north_stash",
+      "goldCost": 2300,
+      "effect": {
+        "type": "stash_page",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_war_2"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_2",
+      "branchId": "north_stash",
+      "goldCost": 3100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_stash_1"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_3",
+      "branchId": "north_stash",
+      "goldCost": 3900,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_stash_2"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_4",
+      "branchId": "north_stash",
+      "goldCost": 4700,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_stash_3"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_5",
+      "branchId": "north_stash",
+      "goldCost": 5500,
+      "effect": {
+        "type": "stash_page",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_stash_4"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_6",
+      "branchId": "north_stash",
+      "goldCost": 6300,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_stash_5"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_7",
+      "branchId": "north_stash",
+      "goldCost": 7100,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_stash_6"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_8",
+      "branchId": "north_stash",
+      "goldCost": 7900,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_stash_7"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_9",
+      "branchId": "north_stash",
+      "goldCost": 8700,
+      "effect": {
+        "type": "stash_page",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_stash_8"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_10",
+      "branchId": "north_stash",
+      "goldCost": 9500,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_stash_9"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_11",
+      "branchId": "north_stash",
+      "goldCost": 10300,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_stash_10"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_12",
+      "branchId": "north_stash",
+      "goldCost": 11100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_stash_11"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_13",
+      "branchId": "north_stash",
+      "goldCost": 11900,
+      "effect": {
+        "type": "stash_page",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_stash_12"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_14",
+      "branchId": "north_stash",
+      "goldCost": 12700,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_stash_13"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_15",
+      "branchId": "north_stash",
+      "goldCost": 13500,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_stash_14"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_16",
+      "branchId": "north_stash",
+      "goldCost": 14300,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_stash_15"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_17",
+      "branchId": "north_stash",
+      "goldCost": 15100,
+      "effect": {
+        "type": "stash_page",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_stash_16"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_18",
+      "branchId": "north_stash",
+      "goldCost": 15900,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_stash_17"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_19",
+      "branchId": "north_stash",
+      "goldCost": 16700,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_stash_18"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_20",
+      "branchId": "north_stash",
+      "goldCost": 17500,
+      "effect": {
+        "type": "auto_open_chest",
+        "chestType": "common",
+        "cooldownSec": 300
+      },
+      "requires": [
+        "covil_stash_19"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_21",
+      "branchId": "north_stash",
+      "goldCost": 18300,
+      "effect": {
+        "type": "auto_open_chest",
+        "chestType": "boss",
+        "cooldownSec": 600
+      },
+      "requires": [
+        "covil_stash_20"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_22",
+      "branchId": "north_stash",
+      "goldCost": 19100,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_stash_21"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_23",
+      "branchId": "north_stash",
+      "goldCost": 19900,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_stash_22"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_24",
+      "branchId": "north_stash",
+      "goldCost": 20700,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.03
+      },
+      "requires": [
+        "covil_stash_23"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_25",
+      "branchId": "north_stash",
+      "goldCost": 21500,
+      "effect": {
+        "type": "stash_page",
+        "value": 0.01
+      },
+      "requires": [
+        "covil_stash_24"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_26",
+      "branchId": "north_stash",
+      "goldCost": 22300,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.015
+      },
+      "requires": [
+        "covil_stash_25"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_27",
+      "branchId": "north_stash",
+      "goldCost": 23100,
+      "effect": {
+        "type": "chest_stack",
+        "value": 0.02
+      },
+      "requires": [
+        "covil_stash_26"
+      ]
+    },
+    {
+      "nodeId": "covil_stash_28",
+      "branchId": "north_stash",
+      "goldCost": 23900,
+      "effect": {
+        "type": "chest_drop_chance",
+        "value": 0.025
+      },
+      "requires": [
+        "covil_stash_27"
+      ]
+    },
+    {
+      "nodeId": "covil_pad_197",
+      "branchId": "center_war",
+      "goldCost": 197600,
+      "effect": {
+        "type": "stat_all",
+        "stat": "allStats",
+        "value": 0.005
+      },
+      "requires": [
+        "covil_war_3"
+      ]
+    }
+  ]
+}

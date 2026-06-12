@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "species": [
+    {
+      "id": "bulwark",
+      "name": "Bulwark",
+      "role": "tank",
+      "element": "physical",
+      "baseDelivery": "melee",
+      "unlockGoldCost": 0,
+      "baseStats": {
+        "maxHp": 120,
+        "attackDamage": 8,
+        "attackSpeed": 0.9,
+        "armor": 15,
+        "movementSpeed": 1.0
+      },
+      "allowedGearTags": ["carapace", "shield", "heavy"],
+      "skills": [
+        { "id": "shell_guard", "tier": 1, "type": "aura", "unlockLevel": 1, "description": "Reduz dano físico recebido pela party em 8–16%." },
+        { "id": "ram_attack", "tier": 1, "type": "base_attack", "unlockLevel": 1 },
+        { "id": "dash_slam", "tier": 1, "type": "cooldown", "unlockLevel": 5, "cooldownSec": 8 },
+        { "id": "vengeance_strike", "tier": 2, "type": "cooldown", "unlockLevel": 15, "cooldownSec": 12 },
+        { "id": "thorn_wall", "tier": 2, "type": "cooldown", "unlockLevel": 20, "cooldownSec": 14 },
+        { "id": "unyielding", "tier": 2, "type": "passive", "unlockLevel": 25 },
+        { "id": "alpha_roar", "tier": 3, "type": "cooldown", "unlockLevel": 30, "cooldownSec": 30 }
+      ]
+    },
+    {
+      "id": "sporeling",
+      "name": "Sporeling",
+      "role": "support",
+      "element": "nature",
+      "baseDelivery": "projectile",
+      "unlockGoldCost": 500,
+      "baseStats": { "maxHp": 90, "attackDamage": 6, "attackSpeed": 1.0, "armor": 6, "movementSpeed": 1.0 },
+      "allowedGearTags": ["light", "tome", "nature"],
+      "skills": [
+        { "id": "spore_touch", "tier": 1, "type": "base_attack", "unlockLevel": 1 },
+        { "id": "mycelium_blessing", "tier": 1, "type": "aura", "unlockLevel": 1 },
+        { "id": "ward_spores", "tier": 1, "type": "cooldown", "unlockLevel": 5, "cooldownSec": 10 },
+        { "id": "regrowth", "tier": 2, "type": "cooldown", "unlockLevel": 15, "cooldownSec": 12 },
+        { "id": "sanctuary_cloud", "tier": 2, "type": "cooldown", "unlockLevel": 18, "cooldownSec": 16 },
+        { "id": "wrath_spore", "tier": 2, "type": "cooldown", "unlockLevel": 22, "cooldownSec": 14 },
+        { "id": "revive_mycelium", "tier": 3, "type": "cooldown", "unlockLevel": 30, "cooldownSec": 45 }
+      ]
+    },
+    {
+      "id": "emberling",
+      "name": "Emberling",
+      "role": "caster",
+      "element": "fire",
+      "baseDelivery": "projectile",
+      "unlockGoldCost": 500,
+      "baseStats": { "maxHp": 70, "attackDamage": 12, "attackSpeed": 0.85, "armor": 4, "movementSpeed": 1.0 },
+      "allowedGearTags": ["light", "orb", "fire"],
+      "skills": [
+        { "id": "ember_bolt", "tier": 1, "type": "base_attack", "unlockLevel": 1 },
+        { "id": "fireball", "tier": 1, "type": "cooldown", "unlockLevel": 3, "cooldownSec": 6 },
+        { "id": "hydra_moss", "tier": 1, "type": "summon", "unlockLevel": 8, "cooldownSec": 20 },
+        { "id": "ice_spore", "tier": 2, "type": "cooldown", "unlockLevel": 15, "cooldownSec": 10 },
+        { "id": "lightning_larva", "tier": 2, "type": "cooldown", "unlockLevel": 18, "cooldownSec": 8 },
+        { "id": "meteor_bloom", "tier": 2, "type": "cooldown", "unlockLevel": 25, "cooldownSec": 18 },
+        { "id": "ash_storm", "tier": 3, "type": "cooldown", "unlockLevel": 30, "cooldownSec": 28 }
+      ]
+    },
+    {
+      "id": "stingwing",
+      "name": "Stingwing",
+      "role": "dps_ranged",
+      "element": "physical",
+      "baseDelivery": "projectile",
+      "unlockGoldCost": 500,
+      "baseStats": { "maxHp": 75, "attackDamage": 8, "attackSpeed": 1.25, "armor": 5, "movementSpeed": 1.1 },
+      "allowedGearTags": ["light", "stinger", "ranged"],
+      "skills": [
+        { "id": "sting", "tier": 1, "type": "base_attack", "unlockLevel": 1 },
+        { "id": "barrage", "tier": 1, "type": "cooldown", "unlockLevel": 5, "cooldownSec": 7 },
+        { "id": "pierce_dive", "tier": 1, "type": "cooldown", "unlockLevel": 8, "cooldownSec": 9 },
+        { "id": "spread_sting", "tier": 2, "type": "cooldown", "unlockLevel": 15, "cooldownSec": 10 },
+        { "id": "swift_wing", "tier": 2, "type": "aura", "unlockLevel": 18 },
+        { "id": "rain_stings", "tier": 2, "type": "cooldown", "unlockLevel": 22, "cooldownSec": 14 },
+        { "id": "skewer", "tier": 3, "type": "cooldown", "unlockLevel": 30, "cooldownSec": 20 }
+      ]
+    },
+    {
+      "id": "trapjaw",
+      "name": "Trapjaw",
+      "role": "control",
+      "element": "cold",
+      "baseDelivery": "melee",
+      "unlockGoldCost": 500,
+      "baseStats": { "maxHp": 85, "attackDamage": 9, "attackSpeed": 1.0, "armor": 8, "movementSpeed": 1.0 },
+      "allowedGearTags": ["trap", "medium", "cold"],
+      "skills": [
+        { "id": "snap", "tier": 1, "type": "base_attack", "unlockLevel": 1 },
+        { "id": "frost_trap", "tier": 1, "type": "trap", "unlockLevel": 4, "cooldownSec": 12 },
+        { "id": "shock_trap", "tier": 1, "type": "trap", "unlockLevel": 7, "cooldownSec": 12 },
+        { "id": "turret_hatch", "tier": 2, "type": "summon", "unlockLevel": 15, "cooldownSec": 22 },
+        { "id": "explosive_lure", "tier": 2, "type": "cooldown", "unlockLevel": 18, "cooldownSec": 14 },
+        { "id": "frost_bolt", "tier": 2, "type": "cooldown", "unlockLevel": 22, "cooldownSec": 8 },
+        { "id": "quick_reset", "tier": 3, "type": "passive", "unlockLevel": 30 }
+      ]
+    },
+    {
+      "id": "ragehorn",
+      "name": "Ragehorn",
+      "role": "melee_burst",
+      "element": "chaos",
+      "baseDelivery": "melee",
+      "unlockGoldCost": 500,
+      "baseStats": { "maxHp": 95, "attackDamage": 14, "attackSpeed": 0.95, "armor": 7, "movementSpeed": 1.05 },
+      "allowedGearTags": ["heavy", "horn", "chaos"],
+      "skills": [
+        { "id": "gore", "tier": 1, "type": "base_attack", "unlockLevel": 1 },
+        { "id": "spin_fury", "tier": 1, "type": "cooldown", "unlockLevel": 5, "cooldownSec": 9 },
+        { "id": "blood_rage", "tier": 1, "type": "aura", "unlockLevel": 8 },
+        { "id": "war_cry", "tier": 2, "type": "cooldown", "unlockLevel": 15, "cooldownSec": 16 },
+        { "id": "ground_stomp", "tier": 2, "type": "cooldown", "unlockLevel": 20, "cooldownSec": 12 },
+        { "id": "leap_crush", "tier": 2, "type": "cooldown", "unlockLevel": 25, "cooldownSec": 14 },
+        { "id": "slam_jump", "tier": 3, "type": "cooldown", "unlockLevel": 30, "cooldownSec": 24 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://taskbarmonsters.local/schemas/account-progress.json",
+  "title": "AccountProgress",
+  "type": "object",
+  "required": ["steamId", "covilRunesUnlocked", "formationSlots", "labLevel", "clearedStages", "currencies"],
+  "properties": {
+    "steamId": { "type": "string" },
+    "covilRunesUnlocked": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "formationSlots": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "labLevel": { "type": "integer", "minimum": 1 },
+    "labXp": { "type": "integer", "minimum": 0 },
+    "clearedStages": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "difficultyUnlocked": {
+      "type": "array",
+      "items": { "$ref": "common.json#/$defs/difficulty" }
+    },
+    "speciesUnlocked": {
+      "type": "array",
+      "items": { "$ref": "common.json#/$defs/speciesId" }
+    },
+    "familiarsUnlocked": { "type": "array", "items": { "type": "string" } },
+    "currencies": {
+      "type": "object",
+      "required": ["gold"],
+      "properties": {
+        "gold": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "saveVersion": { "type": "integer" },
+    "lastSyncAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}
